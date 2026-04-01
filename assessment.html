@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>AI Career Assessment — CareerPath</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="loader" class="loader"><div class="loader-box"><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="200" class="hex-draw"/></svg><span class="loader-text">CareerPath</span><div class="loader-line"><div class="loader-fill"></div></div></div></div>
+<div id="cur" class="cur"></div><div id="cur2" class="cur2"></div>
+
+<nav id="nav" class="nav">
+  <a href="index.html" class="nav-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="var(--accent)"/></svg>CareerPath</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="explore.html">Explore</a></li>
+    <li><a href="assessment.html" class="active">AI Assessment</a></li>
+    <li><a href="roadmap.html">Roadmap</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;margin-left:auto">
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <a href="login.html" class="nav-btn" id="navLoginBtn">Sign In</a>
+    <button class="nav-logout do-logout" id="navLogoutBtn" style="display:none">Sign Out</button>
+  </div>
+  <button class="nav-ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mobMenu"><button class="mob-close" id="mobClose">✕</button><ul><li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li><li><a href="assessment.html">AI Assessment</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="resources.html">Resources</a></li><li><a href="login.html" id="mobLoginBtn" class="mob-auth-link">Sign In</a></li><li><a href="profile.html" id="mobProfileBtn" class="mob-auth-link" style="display:none">My Profile</a></li><li><button type="button" id="mobLogoutBtn" class="mob-auth-btn do-logout" style="display:none">Sign Out</button></li></ul></div>
+
+<section class="page-hero">
+  <div class="ph-bg"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1800&q=80&auto=format&fit=crop" alt="Person writing career assessment thoughtfully"/><div class="ph-overlay"></div></div>
+  <div class="ph-content">
+    <div class="why-label">AI-Powered</div>
+    <h1>Career <em>Assessment</em></h1>
+    <p>Answer 10 questions. Our system analyses your personality, skills, and goals to find your perfect career matches in India.</p>
+  </div>
+</section>
+
+<section class="assess-wrap">
+  <div class="assess-box" id="assessBox">
+    <div class="ascreen on" id="scIntro">
+      <div class="a-intro">
+        <div class="a-intro-icon">🧠</div>
+        <h2>Find Your Perfect Career</h2>
+        <p>This assessment takes approximately <strong>5 minutes</strong>. You can select multiple options for most questions!</p>
+        <div class="a-feats">
+          <div class="a-feat"><span>✓</span> Personality analysis</div>
+          <div class="a-feat"><span>✓</span> Skills mapping</div>
+          <div class="a-feat"><span>✓</span> Career matching</div>
+          <div class="a-feat"><span>✓</span> Indian salary benchmarks</div>
+        </div>
+        <button class="btn-prime" onclick="startAssessment()">Begin Assessment <span class="btn-arr">→</span></button>
+      </div>
+    </div>
+
+    <div class="ascreen" id="scQuestions">
+      <div class="a-prog"><div class="a-prog-bar"><div class="a-prog-fill" id="aProg" style="width:0%"></div></div><span class="a-prog-lbl" id="aProgLbl">1 / 10</span></div>
+      <div id="qWrap"></div>
+      <div class="q-nav">
+        <button class="q-back" id="qBack" onclick="prevQ()" style="visibility:hidden">← Back</button>
+        <button class="btn-prime" id="qNext" onclick="nextQ()" disabled>Next <span class="btn-arr">→</span></button>
+      </div>
+    </div>
+
+    <div class="ascreen" id="scLoading">
+      <div class="a-load">
+        <div class="spin-wrap"><div class="sring"></div><div class="sring sring2"></div><div class="spin-core">🤖</div></div>
+        <h3>Analysing Your Responses…</h3>
+        <p>Matching your unique profile across 100+ career paths</p>
+        <div class="load-steps">
+          <div class="lstep"><span class="lchk" id="ls1">⏳</span> Personality profiling</div>
+          <div class="lstep"><span class="lchk" id="ls2">⏳</span> Skills alignment</div>
+          <div class="lstep"><span class="lchk" id="ls3">⏳</span> Career matching</div>
+          <div class="lstep"><span class="lchk" id="ls4">⏳</span> Roadmap selection</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ascreen" id="scResults">
+      <div class="a-res-head">
+        <div class="res-pill">✨ Your Results Are Ready!</div>
+        <h2>Your Top Career Matches</h2>
+        <p>Based on your responses, here are your best-fit careers with Indian salary benchmarks.</p>
+      </div>
+      <div class="res-list" id="resList"></div>
+      <div class="res-acts">
+        <a href="roadmap.html" class="btn-prime">View Roadmaps <span class="btn-arr">→</span></a>
+        <button class="btn-ghost" onclick="retakeAssessment()">Retake Assessment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-bg"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1800&q=80&auto=format&fit=crop" alt="Students collaborating on career planning"/><div class="cta-overlay"></div></div>
+  <div class="cta-inner"><h2>Ready to <em>Plan Your Path?</em></h2><p>Once you have your results, explore detailed career roadmaps tailored for India to start your journey.</p><div class="cta-btns"><a href="roadmap.html" class="btn-prime">Explore Roadmaps <span class="btn-arr">→</span></a></div></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top"><div class="footer-brand"><a href="index.html" class="nav-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="var(--accent)"/></svg>CareerPath</a><p>AI-powered career guidance for everyone in India.</p></div></div>
+  <div class="footer-bottom"><p>© 2025 CareerPath. All rights reserved.</p></div>
+</footer>
+
+<div class="chatbot-fab" id="chatFab" onclick="openChatbot()" title="Open AI Advisor">
+  <div class="fab-pulse"></div>
+  <div class="fab-icon"><div class="fab-icon-inner">💬</div><div class="fab-close">✕</div></div>
+  <span class="fab-label">AI Advisor</span>
+</div>
+<div class="chatbot-win" id="chatWin">
+  <div class="chat-head"><div class="chat-av">🤖<div class="chat-online"></div></div><div class="chat-info"><strong>CareerPath AI</strong><span>Career Advisor · Online</span></div><button class="chat-x" onclick="closeChatbot()">✕</button></div>
+  <div class="chat-msgs" id="chatMsgs"><div class="cmsg bot"><div class="cbubble">🧠 Need help with the assessment? Ask me anything about career paths, Indian salaries, or what to expect!</div></div><div class="qreplies" id="qreplies"><button onclick="sendQ('What careers suit me?')">What careers suit me?</button><button onclick="sendQ('Best skills for 2025?')">Skills for 2025?</button></div></div>
+  <div class="chat-input-row"><input id="chatIn" type="text" placeholder="Ask a career question…"/><button onclick="sendMsg()" class="chat-send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg></button></div>
+</div>
+
+<script src="app.js"></script>
+<script src="chatbot.js"></script>
+<script>
+// Handle nav login/logout display
+const cu = JSON.parse(localStorage.getItem('cp_current')||'null');
+if (cu) {
+  document.getElementById('navLoginBtn').style.display='none';
+  document.getElementById('navLogoutBtn').style.display='block';
+}
+</script>
+</body>
+</html>

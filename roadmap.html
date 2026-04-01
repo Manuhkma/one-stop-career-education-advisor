@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Career Roadmaps — CareerPath</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="loader" class="loader"><div class="loader-box"><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="200" class="hex-draw"/></svg><span class="loader-text">CareerPath</span><div class="loader-line"><div class="loader-fill"></div></div></div></div>
+<div id="cur" class="cur"></div><div id="cur2" class="cur2"></div>
+
+<nav id="nav" class="nav">
+  <a href="index.html" class="nav-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="var(--accent)"/></svg>CareerPath</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="explore.html">Explore</a></li>
+    <li><a href="assessment.html">AI Assessment</a></li>
+    <li><a href="roadmap.html" class="active">Roadmap</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;margin-left:auto">
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <a href="login.html" class="nav-btn" id="navLoginBtn">Sign In</a>
+    <button class="nav-logout do-logout" id="navLogoutBtn" style="display:none">Sign Out</button>
+  </div>
+  <button class="nav-ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mobMenu"><button class="mob-close" id="mobClose">✕</button><ul><li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li><li><a href="assessment.html">AI Assessment</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="resources.html">Resources</a></li><li><a href="login.html" id="mobLoginBtn" class="mob-auth-link">Sign In</a></li><li><a href="profile.html" id="mobProfileBtn" class="mob-auth-link" style="display:none">My Profile</a></li><li><button type="button" id="mobLogoutBtn" class="mob-auth-btn do-logout" style="display:none">Sign Out</button></li></ul></div>
+
+<section class="page-hero">
+  <div class="ph-bg"><img src="https://images.unsplash.com/photo-1484417894907-623942c8ee29?w=1800&q=80&auto=format&fit=crop" alt="Person planning career roadmap on laptop"/><div class="ph-overlay"></div></div>
+  <div class="ph-content">
+    <div class="why-label">Your Journey</div>
+    <h1>Career <em>Roadmaps</em></h1>
+    <p>Step-by-step plans for 26+ careers — from where you are today to your dream role in India.</p>
+  </div>
+</section>
+
+<section class="rm-wrap">
+  <div class="rm-picker">
+    <h2>Choose a Career Roadmap</h2>
+    <p>Select from 26+ career paths. Use search to find yours quickly.</p>
+    <div class="rm-search"><span>🔍</span><input type="text" id="rmSearchInput" placeholder="Search roadmaps e.g. Doctor, MBA, AI Engineer…"/></div>
+    <div class="rm-tabs" id="rmTabs"></div>
+  </div>
+  <div class="rm-display" id="rmDisplay"></div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-bg"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1800&q=80&auto=format&fit=crop" alt="Team collaborating professionally"/><div class="cta-overlay"></div></div>
+  <div class="cta-inner"><h2>Get <em>Your</em> Personalised Roadmap</h2><p>Take our assessment to receive a roadmap tailored specifically to your profile, goals, and career aspirations.</p><div class="cta-btns"><a href="assessment.html" class="btn-prime">Take Free Assessment <span class="btn-arr">→</span></a></div></div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top"><div class="footer-brand"><a href="index.html" class="nav-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="var(--accent)"/></svg>CareerPath</a><p>Your partner in career transformation.</p></div></div>
+  <div class="footer-bottom"><p>© 2025 CareerPath. All rights reserved.</p></div>
+</footer>
+
+<div class="chatbot-fab" id="chatFab" onclick="openChatbot()" title="Open AI Advisor">
+  <div class="fab-pulse"></div>
+  <div class="fab-icon"><div class="fab-icon-inner">💬</div><div class="fab-close">✕</div></div>
+  <span class="fab-label">AI Advisor</span>
+</div>
+<div class="chatbot-win" id="chatWin">
+  <div class="chat-head"><div class="chat-av">🤖<div class="chat-online"></div></div><div class="chat-info"><strong>CareerPath AI</strong><span>Career Advisor · Online</span></div><button class="chat-x" onclick="closeChatbot()">✕</button></div>
+  <div class="chat-msgs" id="chatMsgs"><div class="cmsg bot"><div class="cbubble">📍 Exploring roadmaps? Ask me about career planning, Indian salaries, or which path fits your background!</div></div><div class="qreplies" id="qreplies"><button onclick="sendQ('How to build a career roadmap?')">Build a roadmap?</button><button onclick="sendQ('How to switch careers?')">Career switch?</button></div></div>
+  <div class="chat-input-row"><input id="chatIn" type="text" placeholder="Ask a career question…"/><button onclick="sendMsg()" class="chat-send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg></button></div>
+</div>
+
+<script src="app.js"></script>
+<script src="chatbot.js"></script>
+<script>
+const cu = JSON.parse(localStorage.getItem('cp_current')||'null');
+if (cu) { document.getElementById('navLoginBtn').style.display='none'; document.getElementById('navLogoutBtn').style.display='block'; }
+</script>
+</body>
+</html>

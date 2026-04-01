@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>My Profile — CareerPath</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="loader" class="loader"><div class="loader-box"><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="200" class="hex-draw"/></svg><span class="loader-text">CareerPath</span><div class="loader-line"><div class="loader-fill"></div></div></div></div>
+<div id="cur" class="cur"></div><div id="cur2" class="cur2"></div>
+
+<nav id="nav" class="nav">
+  <a href="index.html" class="nav-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="var(--accent)"/></svg>CareerPath</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="explore.html">Explore</a></li>
+    <li><a href="assessment.html">AI Assessment</a></li>
+    <li><a href="roadmap.html">Roadmap</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;margin-left:auto">
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <button class="nav-logout do-logout" id="navLogoutBtn" style="display:none">Sign Out</button>
+  </div>
+</nav>
+
+<div class="profile-page">
+  <div class="profile-wrap" id="profileWrap">
+    <div style="text-align:center;padding:80px 20px;color:var(--text-2)">
+      <div style="font-size:3rem;margin-bottom:16px">🔐</div>
+      <h2 style="margin-bottom:12px">Please sign in to view your profile</h2>
+      <a href="login.html" class="btn-prime" style="margin-top:16px;display:inline-flex">Go to Login <span class="btn-arr">→</span></a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="app.js"></script>
+<script>
+(function() {
+  var user = JSON.parse(localStorage.getItem('cp_current') || 'null');
+  if (!user) return;
+
+  document.getElementById('navLogoutBtn').style.display = 'block';
+
+  var initials = (user.firstName[0] + user.lastName[0]).toUpperCase();
+  var joined = user.joined ? new Date(user.joined).toLocaleDateString('en-IN', {year:'numeric',month:'long',day:'numeric'}) : 'N/A';
+  var results = JSON.parse(localStorage.getItem('cp_results_' + user.email) || '[]');
+  var assessmentCount = results.length > 0 ? 1 : 0;
+
+  function renderResults() {
+    if (!results.length) {
+      return '<div class="profile-empty"><div style="font-size:2rem;margin-bottom:10px">🧠</div><p>No assessment taken yet.</p><a href="assessment.html">Take your AI Assessment →</a></div>';
+    }
+    return results.slice(0,4).map(function(c,i) {
+      return '<div class="career-result-card"><div class="crc-icon">'+(c.icon||'🎯')+'</div><div style="flex:1"><div class="crc-title">'+c.title+'</div><div class="crc-sal">'+(c.sal||'')+'</div></div><div class="crc-match">'+c.match+'% match</div></div>';
+    }).join('');
+  }
+
+  var roadmapList = [
+    {key:'software',title:'Software Engineer',icon:'💻',salary:'₹8L–₹40L',time:'12–18 months'},
+    {key:'aiml',title:'AI/ML Engineer',icon:'🤖',salary:'₹12L–₹55L',time:'18–30 months'},
+    {key:'data',title:'Data Scientist',icon:'📊',salary:'₹8L–₹32L',time:'12–24 months'},
+    {key:'ux',title:'UX Designer',icon:'🎨',salary:'₹6L–₹28L',time:'9–15 months'},
+    {key:'pm',title:'Product Manager',icon:'📱',salary:'₹12L–₹55L',time:'18–24 months'},
+    {key:'cloud',title:'Cloud Architect',icon:'☁️',salary:'₹18L–₹60L',time:'12–18 months'},
+    {key:'cybersec',title:'Cybersecurity Analyst',icon:'🔒',salary:'₹8L–₹32L',time:'12–18 months'},
+    {key:'devops',title:'DevOps Engineer',icon:'⚙️',salary:'₹10L–₹38L',time:'12–20 months'},
+    {key:'consultant',title:'Management Consultant',icon:'💼',salary:'₹12L–₹50L',time:'18–24 months'},
+    {key:'mba',title:'MBA Graduate',icon:'🎓',salary:'₹12L–₹60L',time:'24–30 months'},
+  ];
+
+  function renderRoadmaps() {
+    return roadmapList.slice(0,6).map(function(r) {
+      return '<div class="roadmap-saved-card"><div class="rsc-icon">'+r.icon+'</div><div style="flex:1"><div class="rsc-title">'+r.title+'</div><div class="rsc-meta">💰 '+r.salary+' · ⏱ '+r.time+'</div></div><a class="rsc-link" href="roadmap.html">View →</a></div>';
+    }).join('');
+  }
+
+  var topMatch = results.length > 0 ? results[0] : null;
+
+  document.getElementById('profileWrap').innerHTML =
+    '<div class="profile-header">'+
+      '<div class="profile-avatar">'+initials+'</div>'+
+      '<div class="profile-info">'+
+        '<h1>'+user.firstName+' '+user.lastName+'</h1>'+
+        '<p style="color:var(--text-2);font-size:.9rem">'+user.email+'</p>'+
+        '<p style="color:var(--text-2);font-size:.82rem;margin-top:4px">'+(user.status||'Member')+' · Joined '+joined+'</p>'+
+        '<span class="profile-badge">✨ CareerPath Member</span>'+
+      '</div>'+
+      '<button class="profile-logout do-logout" style="margin-left:auto">Sign Out</button>'+
+    '</div>'+
+
+    '<div class="profile-stats-grid">'+
+      '<div class="pstat"><div class="pstat-num">'+assessmentCount+'</div><div class="pstat-lbl">Assessments Taken</div></div>'+
+      '<div class="pstat"><div class="pstat-num">'+(topMatch ? topMatch.match+'%' : '—')+'</div><div class="pstat-lbl">Top Match Score</div></div>'+
+      '<div class="pstat"><div class="pstat-num">26</div><div class="pstat-lbl">Roadmaps Available</div></div>'+
+      '<div class="pstat"><div class="pstat-num">100+</div><div class="pstat-lbl">Careers Mapped</div></div>'+
+    '</div>'+
+
+    '<div class="profile-tabs">'+
+      '<button class="ptab on" onclick="switchPTab(\'overview\',this)">📊 Overview</button>'+
+      '<button class="ptab" onclick="switchPTab(\'results\',this)">🎯 My Results</button>'+
+      '<button class="ptab" onclick="switchPTab(\'roadmaps\',this)">🗺️ Roadmaps</button>'+
+      '<button class="ptab" onclick="switchPTab(\'settings\',this)">⚙️ Settings</button>'+
+    '</div>'+
+
+    /* OVERVIEW */
+    '<div class="profile-section on" id="tab-overview">'+
+      '<div class="profile-grid">'+
+        '<div class="profile-card">'+
+          '<h3>🎯 Your Top Career Match</h3>'+
+          (topMatch ?
+            '<div style="text-align:center;padding:24px 0">'+
+              '<div style="font-size:3rem;margin-bottom:8px">'+(topMatch.icon||'🎯')+'</div>'+
+              '<div style="font-size:1.4rem;font-weight:700;margin-bottom:6px">'+topMatch.title+'</div>'+
+              '<div style="font-size:2.2rem;font-weight:800;color:var(--accent);font-family:var(--ff-mono)">'+topMatch.match+'%</div>'+
+              '<div style="color:var(--text-2);font-size:.85rem;margin-top:2px">match score</div>'+
+              '<div style="font-size:.9rem;color:var(--text-2);margin-top:6px">'+(topMatch.sal||'')+'</div>'+
+              '<a href="assessment.html" class="btn-ghost" style="margin-top:18px;display:inline-flex;font-size:.85rem;padding:8px 22px">Retake Assessment</a>'+
+            '</div>'
+          :
+            '<div class="profile-empty"><div style="font-size:2.5rem;margin-bottom:12px">🧠</div><p>Take the AI assessment to discover your best-fit careers in India.</p><a href="assessment.html" class="btn-prime" style="display:inline-flex;margin-top:16px;font-size:.9rem">Take Assessment →</a></div>'
+          )+
+        '</div>'+
+        '<div class="profile-card">'+
+          '<h3>📅 Your Journey</h3>'+
+          '<div style="display:flex;flex-direction:column;gap:10px">'+
+            '<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-4);border-radius:10px"><span style="font-size:1.4rem">✅</span><div><div style="font-weight:600;font-size:.9rem">Account Created</div><div style="color:var(--text-2);font-size:.78rem">'+joined+'</div></div></div>'+
+            '<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-4);border-radius:10px"><span style="font-size:1.4rem">'+(assessmentCount>0?'✅':'⏳')+'</span><div><div style="font-weight:600;font-size:.9rem">AI Assessment</div><div style="color:var(--text-2);font-size:.78rem">'+(assessmentCount>0?'Completed':'Not taken yet — <a href="assessment.html" style="color:var(--accent)">Start now</a>')+'</div></div></div>'+
+            '<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-4);border-radius:10px"><span style="font-size:1.4rem">🗺️</span><div><div style="font-weight:600;font-size:.9rem">Career Roadmaps</div><div style="color:var(--text-2);font-size:.78rem">26 detailed roadmaps available</div></div></div>'+
+            '<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-4);border-radius:10px"><span style="font-size:1.4rem">💬</span><div><div style="font-weight:600;font-size:.9rem">AI Career Advisor</div><div style="color:var(--text-2);font-size:.78rem">Available 24/7 on every page</div></div></div>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+
+    /* RESULTS */
+    '<div class="profile-section" id="tab-results">'+
+      '<div class="profile-card">'+
+        '<h3>🎯 Your Career Assessment Results</h3>'+
+        renderResults()+
+        (results.length>0 ? '<div style="margin-top:16px;text-align:center"><a href="assessment.html" class="btn-ghost" style="font-size:.85rem;padding:9px 22px">Retake for Updated Results</a></div>' : '')+
+      '</div>'+
+    '</div>'+
+
+    /* ROADMAPS */
+    '<div class="profile-section" id="tab-roadmaps">'+
+      '<div class="profile-card">'+
+        '<h3>🗺️ Career Roadmaps for India</h3>'+
+        '<p style="color:var(--text-2);font-size:.85rem;margin-bottom:18px">Step-by-step plans from beginner to job-ready, with Indian salary benchmarks</p>'+
+        renderRoadmaps()+
+        '<div style="margin-top:18px;text-align:center"><a href="roadmap.html" class="btn-prime" style="font-size:.9rem;padding:10px 24px">View All 26 Roadmaps →</a></div>'+
+      '</div>'+
+    '</div>'+
+
+    /* SETTINGS */
+    '<div class="profile-section" id="tab-settings">'+
+      '<div class="profile-grid">'+
+        '<div class="profile-card">'+
+          '<h3>✏️ Edit Profile</h3>'+
+          '<div class="edit-profile-form">'+
+            '<div class="lfield"><label>First Name</label><input type="text" id="editFirst" value="'+user.firstName+'"/></div>'+
+            '<div class="lfield"><label>Last Name</label><input type="text" id="editLast" value="'+user.lastName+'"/></div>'+
+            '<div class="lfield"><label>Email</label><input type="email" value="'+user.email+'" readonly style="opacity:.6;cursor:not-allowed"/></div>'+
+            '<div class="lfield"><label>Current Status</label>'+
+              '<select id="editStatus">'+
+                '<option '+(user.status==='Student'?'selected':'')+'>Student</option>'+
+                '<option '+(user.status==='Fresh Graduate'?'selected':'')+'>Fresh Graduate</option>'+
+                '<option '+(user.status==='Working Professional'?'selected':'')+'>Working Professional</option>'+
+                '<option '+(user.status==='Career Changer'?'selected':'')+'>Career Changer</option>'+
+                '<option '+(user.status==='Entrepreneur'?'selected':'')+'>Entrepreneur</option>'+
+              '</select>'+
+            '</div>'+
+            '<div id="editSuccess" style="color:var(--accent);font-size:.82rem;margin-bottom:8px;display:none">✅ Profile updated successfully!</div>'+
+            '<button class="btn-prime" style="font-size:.88rem;padding:10px 24px" onclick="saveProfile()">Save Changes</button>'+
+          '</div>'+
+        '</div>'+
+        '<div class="profile-card">'+
+          '<h3>🔒 Change Password</h3>'+
+          '<div class="edit-profile-form">'+
+            '<div class="lfield"><label>Current Password</label><input type="password" id="currPass" placeholder="••••••••"/></div>'+
+            '<div class="lfield"><label>New Password</label><input type="password" id="newPass" placeholder="Min. 6 characters"/></div>'+
+            '<div class="lfield"><label>Confirm New Password</label><input type="password" id="confPass" placeholder="Repeat new password"/></div>'+
+            '<div id="passError" style="color:#dc2626;font-size:.82rem;margin-bottom:8px;display:none"></div>'+
+            '<div id="passSuccess" style="color:var(--accent);font-size:.82rem;margin-bottom:8px;display:none">✅ Password changed!</div>'+
+            '<button class="btn-prime" style="font-size:.88rem;padding:10px 24px" onclick="changePassword()">Update Password</button>'+
+          '</div>'+
+          '<hr style="margin:24px 0;border:none;border-top:1px solid var(--border)"/>'+
+          '<h3 style="margin-bottom:12px">🚪 Sign Out</h3>'+
+          '<p style="font-size:.85rem;color:var(--text-2);margin-bottom:16px">Your account data and results will be saved. You can sign back in anytime.</p>'+
+          '<button class="profile-logout do-logout">Sign Out of CareerPath</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+
+  // Bind all logout buttons
+  document.querySelectorAll('.do-logout').forEach(function(b) {
+    b.addEventListener('click', function() {
+      localStorage.removeItem('cp_current');
+      window.location.href = 'index.html';
+    });
+  });
+
+  window.switchPTab = function(id, btn) {
+    document.querySelectorAll('.ptab').forEach(function(b){ b.classList.remove('on'); });
+    document.querySelectorAll('.profile-section').forEach(function(s){ s.classList.remove('on'); });
+    btn.classList.add('on');
+    document.getElementById('tab-'+id).classList.add('on');
+  };
+
+  window.saveProfile = function() {
+    var fn = document.getElementById('editFirst').value.trim();
+    var ln = document.getElementById('editLast').value.trim();
+    var st = document.getElementById('editStatus').value;
+    if (!fn || !ln) return;
+    user.firstName = fn; user.lastName = ln; user.status = st;
+    localStorage.setItem('cp_current', JSON.stringify(user));
+    var el = document.getElementById('editSuccess');
+    el.style.display = 'block';
+    setTimeout(function(){ el.style.display = 'none'; }, 3000);
+  };
+
+  window.changePassword = async function() {
+    var curr = document.getElementById('currPass').value;
+    var np = document.getElementById('newPass').value;
+    var cp = document.getElementById('confPass').value;
+    var errEl = document.getElementById('passError');
+    var okEl = document.getElementById('passSuccess');
+    errEl.style.display = 'none'; okEl.style.display = 'none';
+    if (np.length < 6) { errEl.textContent = 'New password must be at least 6 characters.'; errEl.style.display='block'; return; }
+    if (np !== cp) { errEl.textContent = 'Passwords do not match.'; errEl.style.display='block'; return; }
+
+    if (!curr) { errEl.textContent = 'Enter your current password for confirmation.'; errEl.style.display='block'; return; }
+
+    var result = await window.careerPathAuth.updatePassword(np);
+    if (result && result.error) {
+      errEl.textContent = result.error.message || 'Could not update password.';
+      errEl.style.display='block';
+      return;
+    }
+
+    okEl.style.display = 'block';
+    document.getElementById('currPass').value = '';
+    document.getElementById('newPass').value = '';
+    document.getElementById('confPass').value = '';
+  };
+
+})();
+</script>
+</body>
+</html>

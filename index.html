@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>CareerPath — Navigate Your Future</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" class="loader">
+  <div class="loader-box">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="none" stroke="#00e5c8" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="200" class="hex-draw"/>
+    </svg>
+    <span class="loader-text">CareerPath</span>
+    <div class="loader-line">
+    <div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur" class="cur"></div>
+<div id="cur2" class="cur2"></div>
+
+<!-- NAV -->
+<nav id="nav" class="nav">
+  <a href="index.html" class="nav-brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="#00e5c8" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#00e5c8"/></svg>
+    CareerPath
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="explore.html">Explore</a></li>
+    <li><a href="assessment.html">AI Assessment</a></li>
+    <li><a href="roadmap.html">Roadmap</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;margin-left:auto"><button class="theme-toggle" id="themeToggle">🌙</button><a href="profile.html" class="nav-btn" id="navProfileBtn" style="display:none"></a><a href="login.html" class="nav-btn" id="navLoginBtn">Sign In</a><button class="nav-logout do-logout" id="navLogoutBtn" style="display:none">Sign Out</button></div>
+  <button class="nav-ham" id="ham" aria-label="menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose">✕</button>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="explore.html">Explore</a></li>
+    <li><a href="assessment.html">AI Assessment</a></li>
+    <li><a href="roadmap.html">Roadmap</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="login.html" id="mobLoginBtn" class="mob-auth-link">Sign In</a></li>
+    <li><a href="profile.html" id="mobProfileBtn" class="mob-auth-link" style="display:none">My Profile</a></li>
+    <li><button type="button" id="mobLogoutBtn" class="mob-auth-btn do-logout" style="display:none">Sign Out</button></li>
+  </ul>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg-img">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1800&q=80&auto=format&fit=crop" alt="Students and professionals planning career growth together" loading="eager"/>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-pill fade-in-1">
+        <span class="pill-dot"></span> AI-Powered Career Intelligence
+      </div>
+      <h1 class="hero-h1 fade-in-2">
+        Discover Your<br>
+        <em>Perfect Career</em><br>
+        Path Today
+      </h1>
+      <p class="hero-p fade-in-3">
+        Use AI to map your strengths, explore real opportunities, and build a personalised roadmap to the career you deserve.
+      </p>
+      <div class="hero-ctas fade-in-4">
+        <a href="assessment.html" class="btn-prime">Take AI Assessment <span class="btn-arr">→</span></a>
+        <a href="explore.html" class="btn-ghost">Explore Careers</a>
+      </div>
+    </div>
+    <div class="hero-cards fade-in-4">
+      <div class="hcard hcard-back2">
+        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&q=80&auto=format&fit=crop" alt="UX Design"/>
+        <div class="hcard-label">🎨 UX Designer</div>
+      </div>
+      <div class="hcard hcard-back1">
+        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&q=80&auto=format&fit=crop" alt="Data Science"/>
+        <div class="hcard-label">📊 Data Scientist</div>
+      </div>
+      <div class="hcard hcard-front">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&q=80&auto=format&fit=crop" alt="Software Engineer"/>
+        <div class="hcard-overlay">
+          <div class="hcard-match">98% Match</div>
+          <div class="hcard-title">Software Engineer</div>
+          <div class="hcard-salary">₹8L – ₹40L / yr</div>
+          <div class="hcard-tags"><span>Python</span><span>React</span><span>AWS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-bar"></div></div>
+  <div class="hero-float-stats">
+    <div class="hfs hfs1"><span class="hfs-num">100+</span><span class="hfs-lbl">Careers Mapped</span></div>
+    <div class="hfs hfs2"><span class="hfs-num">26+</span><span class="hfs-lbl">Roadmaps</span></div>
+    <div class="hfs hfs3"><span class="hfs-num">Free</span><span class="hfs-lbl">Always</span></div>
+  </div>
+</section>
+
+<!-- ===== WHY CAREERPATH ===== -->
+<section class="why-section">
+  <div class="why-label">Why CareerPath</div>
+  <h2 class="why-h2">Built for <em>Your</em> Journey</h2>
+  <div class="why-grid">
+    <div class="why-card reveal" style="--d:0s">
+      <div class="why-img">
+        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&q=80&auto=format&fit=crop" alt="AI-powered data analysis dashboard"/>
+      </div>
+      <div class="why-body">
+        <div class="why-icon">🧠</div>
+        <h3>AI-Powered Matching</h3>
+        <p>Our neural network analyses 200+ data points to match you with careers that align with your skills, personality, and goals.</p>
+        <a href="assessment.html" class="why-link">Try Assessment →</a>
+      </div>
+    </div>
+    <div class="why-card reveal" style="--d:.15s">
+      <div class="why-img">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=80&auto=format&fit=crop" alt="Career planning notes and roadmap discussion"/>
+      </div>
+      <div class="why-body">
+        <div class="why-icon">🗺️</div>
+        <h3>Dynamic Roadmaps</h3>
+        <p>Step-by-step personalised plans with milestones, skill gaps, certifications and timelines made specifically for you.</p>
+        <a href="roadmap.html" class="why-link">View Roadmap →</a>
+      </div>
+    </div>
+    <div class="why-card reveal" style="--d:.3s">
+      <div class="why-img">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80&auto=format&fit=crop" alt="Job market analytics and business charts"/>
+      </div>
+      <div class="why-body">
+        <div class="why-icon">📈</div>
+        <h3>Market Intelligence</h3>
+        <p>Real-time job market data, salary trends, and demand forecasts so you make decisions backed by current industry insights.</p>
+        <a href="explore.html" class="why-link">Explore Data →</a>
+      </div>
+    </div>
+    <div class="why-card reveal" style="--d:.45s">
+      <div class="why-img">
+        <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=600&q=80&auto=format&fit=crop" alt="Online learning and digital upskilling"/>
+      </div>
+      <div class="why-body">
+        <div class="why-icon">🎓</div>
+        <h3>Learning Paths</h3>
+        <p>Curated courses, certifications and resources from top platforms integrated directly into your personal journey.</p>
+        <a href="resources.html" class="why-link">Learn More →</a>
+      </div>
+    </div>
+    <div class="why-card reveal" style="--d:.6s">
+      <div class="why-img">
+        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&q=80&auto=format&fit=crop" alt="Career mentor conversation and guidance"/>
+      </div>
+      <div class="why-body">
+        <div class="why-icon">💬</div>
+        <h3>AI Career Advisor</h3>
+        <p>Chat with our intelligent advisor 24/7. Get real-time answers to career questions and actionable advice instantly.</p>
+        <a href="#" onclick="openChatbot();return false;" class="why-link">Chat Now →</a>
+      </div>
+    </div>
+    <div class="why-card reveal" style="--d:.75s">
+      <div class="why-img">
+        <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=600&q=80&auto=format&fit=crop" alt="Global career opportunities and international teamwork"/>
+      </div>
+      <div class="why-body">
+        <div class="why-icon">🌐</div>
+        <h3>Global Opportunities</h3>
+        <p>Discover career opportunities across 50+ countries with localised salary data and regional job market insights.</p>
+        <a href="explore.html" class="why-link">Explore Global →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AI ASSESSMENT PROMO ===== -->
+<section class="ai-promo">
+  <div class="ai-promo-img">
+    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900&q=80&auto=format&fit=crop" alt="AI robot artificial intelligence technology"/>
+    <div class="ai-promo-img-overlay"></div>
+  </div>
+  <div class="ai-promo-content">
+    <div class="why-label light">AI Assessment</div>
+    <h2>Know Yourself.<br><em>Shape Your Future.</em></h2>
+    <p>Our 5-minute assessment analyses your personality, skills, values and goals to deliver precise career match scores with actionable next steps.</p>
+    <ul class="check-list">
+      <li><span>✓</span> Psychometric personality analysis</li>
+      <li><span>✓</span> Skills gap identification</li>
+      <li><span>✓</span> Values & lifestyle alignment</li>
+      <li><span>✓</span> Personalised career recommendations</li>
+    </ul>
+    <a href="assessment.html" class="btn-prime">Start Free Assessment <span class="btn-arr">→</span></a>
+  </div>
+</section>
+
+<!-- ===== CAREER CATEGORIES ===== -->
+<section class="cats-section">
+  <div class="why-label">Popular Paths</div>
+  <h2 class="why-h2">Top Career Categories</h2>
+  <div class="cats-grid">
+
+    <div class="cat-card reveal" style="--d:0s">
+      <div class="cat-img">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&q=80&auto=format&fit=crop" alt="Technology software development code"/>
+      </div>
+      <div class="cat-body">
+        <div class="cat-icon">💻</div>
+        <h3>Technology</h3>
+        <p>Software engineering, AI, cloud, cybersecurity and data roles shaping the digital world.</p>
+        <div class="cat-tags"><span>Software Eng.</span><span>Data Science</span><span>AI/ML</span></div>
+        <a href="explore.html" class="cat-link">Explore →</a>
+      </div>
+    </div>
+
+    <div class="cat-card reveal" style="--d:.1s">
+      <div class="cat-img">
+        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=700&q=80&auto=format&fit=crop" alt="Design creative UX tools"/>
+      </div>
+      <div class="cat-body">
+        <div class="cat-icon">🎨</div>
+        <h3>Design & Creative</h3>
+        <p>UX/UI, brand, motion and product design careers building experiences people love.</p>
+        <div class="cat-tags"><span>UX Design</span><span>Motion</span><span>Branding</span></div>
+        <a href="explore.html" class="cat-link">Explore →</a>
+      </div>
+    </div>
+
+    <div class="cat-card reveal" style="--d:.2s">
+      <div class="cat-img">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=700&q=80&auto=format&fit=crop" alt="Business finance office professional"/>
+      </div>
+      <div class="cat-body">
+        <div class="cat-icon">📊</div>
+        <h3>Business & Finance</h3>
+        <p>Finance, marketing, strategy and management roles driving growth in every industry.</p>
+        <div class="cat-tags"><span>Finance</span><span>Marketing</span><span>Strategy</span></div>
+        <a href="explore.html" class="cat-link">Explore →</a>
+      </div>
+    </div>
+
+    <div class="cat-card reveal" style="--d:.3s">
+      <div class="cat-img">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=80&auto=format&fit=crop" alt="Healthcare professionals in a clinical setting"/>
+      </div>
+      <div class="cat-body">
+        <div class="cat-icon">🏥</div>
+        <h3>Healthcare</h3>
+        <p>Medicine, nursing, biotech and health IT careers making a real difference in lives.</p>
+        <div class="cat-tags"><span>Medicine</span><span>Nursing</span><span>Biotech</span></div>
+        <a href="explore.html" class="cat-link">Explore →</a>
+      </div>
+    </div>
+
+    <div class="cat-card reveal" style="--d:.4s">
+      <div class="cat-img">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=700&q=80&auto=format&fit=crop" alt="Students learning in a collaborative classroom"/>
+      </div>
+      <div class="cat-body">
+        <div class="cat-icon">📚</div>
+        <h3>Education</h3>
+        <p>Teaching, EdTech and curriculum careers shaping the next generation of innovators.</p>
+        <div class="cat-tags"><span>Teaching</span><span>EdTech</span><span>Curriculum</span></div>
+        <a href="explore.html" class="cat-link">Explore →</a>
+      </div>
+    </div>
+
+    <div class="cat-card reveal" style="--d:.5s">
+      <div class="cat-img">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80&auto=format&fit=crop" alt="Engineering and infrastructure design project"/>
+      </div>
+      <div class="cat-body">
+        <div class="cat-icon">⚙️</div>
+        <h3>Engineering</h3>
+        <p>Civil, mechanical, electrical and aerospace roles building the infrastructure of tomorrow.</p>
+        <div class="cat-tags"><span>Civil</span><span>Mechanical</span><span>Electrical</span></div>
+        <a href="explore.html" class="cat-link">Explore →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="cta-section">
+  <div class="cta-bg">
+    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1800&q=80&auto=format&fit=crop" alt="Team working together office"/>
+    <div class="cta-overlay"></div>
+  </div>
+  <div class="cta-inner">
+    <h2>Your Future Starts <em>Now</em></h2>
+    <p>Join thousands of professionals who've transformed their careers with AI-powered guidance.</p>
+    <div class="cta-btns">
+      <a href="assessment.html" class="btn-prime">Take Free Assessment <span class="btn-arr">→</span></a>
+      <a href="explore.html" class="btn-ghost-light">Browse Careers</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="#00e5c8" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#00e5c8"/></svg>
+        CareerPath
+      </a>
+      <p>Empowering every individual to discover and excel in their ideal career through the power of artificial intelligence.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="fcol">
+        <h4>Product</h4>
+        <a href="assessment.html">AI Assessment</a>
+        <a href="roadmap.html">Career Roadmap</a>
+        <a href="explore.html">Explore Careers</a>
+        <a href="resources.html">Resources</a>
+      </div>
+      <div class="fcol">
+        <h4>Explore</h4>
+        <a href="explore.html">Technology</a>
+        <a href="explore.html">Healthcare</a>
+        <a href="explore.html">Business</a>
+        <a href="explore.html">Design</a>
+      </div>
+      <div class="fcol">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 CareerPath. All rights reserved.</p>
+    <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+</footer>
+
+<!-- CHATBOT -->
+<div class="chatbot-fab" id="chatFab" onclick="openChatbot()">
+  <div class="fab-icon">💬</div>
+  <div class="fab-pulse"></div>
+  <span class="fab-label">AI Advisor</span>
+</div>
+<div class="chatbot-win" id="chatWin">
+  <div class="chat-head">
+    <div class="chat-av">🤖<div class="chat-online"></div></div>
+    <div class="chat-info"><strong>CareerPath AI</strong><span>Career Advisor · Online</span></div>
+    <button class="chat-x" onclick="closeChatbot()">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="cmsg bot">
+      <div class="cbubble">👋 Hi! I'm your AI Career Advisor. Ask me anything about careers, salaries, skills, or job transitions!</div>
+    </div>
+    <div class="qreplies" id="qreplies">
+      <button onclick="sendQ('Top paying tech jobs?')">Top paying tech jobs?</button>
+      <button onclick="sendQ('How to switch careers?')">How to switch careers?</button>
+      <button onclick="sendQ('Best skills for 2025?')">Best skills for 2025?</button>
+      <button onclick="sendQ('How to write a resume?')">Resume tips?</button>
+    </div>
+  </div>
+  <div class="chat-input-row">
+    <input id="chatIn" type="text" placeholder="Ask a career question..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+    <button onclick="sendMsg()" class="chat-send">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const cu=JSON.parse(localStorage.getItem('cp_current')||'null');
+if(cu){
+  const nl=document.getElementById('navLoginBtn');if(nl)nl.style.display='none';
+  const lb=document.getElementById('navLogoutBtn');if(lb)lb.style.display='block';
+  const w=document.getElementById('heroWelcome');if(w){w.textContent='Welcome back, '+cu.firstName+'! 👋';w.style.display='block';}
+}
+document.querySelectorAll('.do-logout').forEach(b=>b.addEventListener('click',()=>{localStorage.removeItem('cp_current');window.location.href='index.html';}));
+</script>
+<script src="chatbot.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Explore Careers — CareerPath</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="loader" class="loader"><div class="loader-box"><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="none" stroke="#00e5c8" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="200" class="hex-draw"/></svg><span class="loader-text">CareerPath</span><div class="loader-line"><div class="loader-fill"></div></div></div></div>
+<div id="cur" class="cur"></div><div id="cur2" class="cur2"></div>
+
+<nav id="nav" class="nav">
+  <a href="index.html" class="nav-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="#00e5c8" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#00e5c8"/></svg>CareerPath</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="explore.html" class="active">Explore</a></li>
+    <li><a href="assessment.html">AI Assessment</a></li>
+    <li><a href="roadmap.html">Roadmap</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;margin-left:auto"><button class="theme-toggle" id="themeToggle">🌙</button><a href="profile.html" class="nav-btn" id="navProfileBtn" style="display:none"></a><a href="login.html" class="nav-btn" id="navLoginBtn">Sign In</a><button class="nav-logout do-logout" id="navLogoutBtn" style="display:none">Sign Out</button></div>
+  <button class="nav-ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mobMenu"><button class="mob-close" id="mobClose">✕</button><ul><li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li><li><a href="assessment.html">AI Assessment</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="resources.html">Resources</a></li><li><a href="login.html" id="mobLoginBtn" class="mob-auth-link">Sign In</a></li><li><a href="profile.html" id="mobProfileBtn" class="mob-auth-link" style="display:none">My Profile</a></li><li><button type="button" id="mobLogoutBtn" class="mob-auth-btn do-logout" style="display:none">Sign Out</button></li></ul></div>
+
+<section class="page-hero">
+  <div class="ph-bg">
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1800&q=80&auto=format&fit=crop" alt="People collaborating in modern office"/>
+    <div class="ph-overlay"></div>
+  </div>
+  <div class="ph-content">
+    <div class="why-label">Career Explorer</div>
+    <h1>Explore <em>100+</em> Career Paths</h1>
+    <p>Browse industries, roles, Indian salaries and growth potential. Filter by your interests to find your perfect match.</p>
+  </div>
+</section>
+
+<section class="explore-wrap">
+  <div class="search-wrap">
+    <div class="searchbar">
+      <span class="srch-ico">🔍</span>
+      <input type="text" id="careerSearch" placeholder="Search careers, skills, or industries…"/>
+    </div>
+    <div class="ftabs">
+      <button class="ftab on" data-cat="all">All</button>
+      <button class="ftab" data-cat="technology">Technology</button>
+      <button class="ftab" data-cat="design">Design</button>
+      <button class="ftab" data-cat="business">Business</button>
+      <button class="ftab" data-cat="healthcare">Healthcare</button>
+      <button class="ftab" data-cat="education">Education</button>
+      <button class="ftab" data-cat="engineering">Engineering</button>
+      <button class="ftab" data-cat="finance">Finance</button>
+      <button class="ftab" data-cat="law">Law & Policy</button>
+      <button class="ftab" data-cat="media">Media & Arts</button>
+      <button class="ftab" data-cat="science">Science & Research</button>
+    </div>
+  </div>
+
+  <div class="careers-grid" id="careersGrid">
+
+    <!-- ====== TECHNOLOGY ====== -->
+    <div class="ccard reveal" data-cat="technology" style="--d:0s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=700&q=80&auto=format&fit=crop" alt="Software engineer coding"/><div class="ccard-badge">🔥 Hot</div></div>
+      <div class="ccard-body"><h3>Software Engineer</h3><p class="ccard-sub">Full Stack · Backend · Frontend</p><div class="ccard-sal">₹8L – ₹40L<span>/year</span></div><div class="ccard-meta"><span>📈 28% growth</span><span>🌍 Remote-friendly</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>Python</span><span>JavaScript</span><span>AWS</span><span>React</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.05s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&q=80&auto=format&fit=crop" alt="AI ML engineer"/><div class="ccard-badge">🚀 Booming</div></div>
+      <div class="ccard-body"><h3>AI / ML Engineer</h3><p class="ccard-sub">Machine Learning · Deep Learning · LLMs</p><div class="ccard-sal">₹12L – ₹55L<span>/year</span></div><div class="ccard-meta"><span>📈 400% growth</span><span>🌍 Global demand</span><span>⏱ 3–5 yrs</span></div><div class="ccard-skills"><span>Python</span><span>TensorFlow</span><span>PyTorch</span><span>LLMs</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Explosive</span></div><div class="skill-bar"><div class="skill-fill" data-pct="98"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.1s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=700&q=80&auto=format&fit=crop" alt="Data scientist"/><div class="ccard-badge">💎 Premium</div></div>
+      <div class="ccard-body"><h3>Data Scientist</h3><p class="ccard-sub">Analytics · Visualisation · Insights</p><div class="ccard-sal">₹8L – ₹32L<span>/year</span></div><div class="ccard-meta"><span>📈 35% growth</span><span>🌍 Remote-friendly</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>Python</span><span>SQL</span><span>Tableau</span><span>Statistics</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.15s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=700&q=80&auto=format&fit=crop" alt="Cybersecurity"/><div class="ccard-badge">🛡️ Critical</div></div>
+      <div class="ccard-body"><h3>Cybersecurity Analyst</h3><p class="ccard-sub">Security · Threat Analysis · Defense</p><div class="ccard-sal">₹8L – ₹32L<span>/year</span></div><div class="ccard-meta"><span>📈 33% growth</span><span>🌍 Remote-friendly</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>CompTIA</span><span>Networking</span><span>Python</span><span>SIEM</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="91"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.2s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700&q=80&auto=format&fit=crop" alt="Cloud architect"/><div class="ccard-badge">🔥 Hot</div></div>
+      <div class="ccard-body"><h3>Cloud Architect</h3><p class="ccard-sub">AWS · Azure · GCP · Infrastructure</p><div class="ccard-sal">₹18L – ₹60L<span>/year</span></div><div class="ccard-meta"><span>📈 42% growth</span><span>🌍 Remote-first</span><span>⏱ 4–7 yrs</span></div><div class="ccard-skills"><span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>DevOps</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Critical</span></div><div class="skill-bar"><div class="skill-fill" data-pct="94"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.25s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=700&q=80&auto=format&fit=crop" alt="DevOps engineer"/><div class="ccard-badge">⚙️ Essential</div></div>
+      <div class="ccard-body"><h3>DevOps Engineer</h3><p class="ccard-sub">CI/CD · Kubernetes · Infrastructure</p><div class="ccard-sal">₹10L – ₹38L<span>/year</span></div><div class="ccard-meta"><span>📈 38% growth</span><span>🌍 Remote-friendly</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>Docker</span><span>Jenkins</span><span>Ansible</span><span>Terraform</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="87"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.3s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=700&q=80&auto=format&fit=crop" alt="Blockchain developer"/><div class="ccard-badge">⛓️ Future</div></div>
+      <div class="ccard-body"><h3>Blockchain Developer</h3><p class="ccard-sub">Web3 · Smart Contracts · DeFi</p><div class="ccard-sal">₹12L – ₹50L<span>/year</span></div><div class="ccard-meta"><span>📈 55% growth</span><span>🌍 Global</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>Solidity</span><span>Web3.js</span><span>Ethereum</span><span>DeFi</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.35s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=700&q=80&auto=format&fit=crop" alt="Full stack developer"/><div class="ccard-badge">🌐 Versatile</div></div>
+      <div class="ccard-body"><h3>Full Stack Developer</h3><p class="ccard-sub">Frontend · Backend · Databases</p><div class="ccard-sal">₹7L – ₹35L<span>/year</span></div><div class="ccard-meta"><span>📈 30% growth</span><span>🌍 Remote-friendly</span><span>⏱ 2–3 yrs</span></div><div class="ccard-skills"><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>TypeScript</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="89"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.4s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=80&auto=format&fit=crop" alt="Data analyst"/><div class="ccard-badge">📊 Entry-Friendly</div></div>
+      <div class="ccard-body"><h3>Data Analyst</h3><p class="ccard-sub">Excel · SQL · Power BI · Tableau</p><div class="ccard-sal">₹5L – ₹18L<span>/year</span></div><div class="ccard-meta"><span>📈 25% growth</span><span>🌍 Hybrid</span><span>⏱ 6–18 months</span></div><div class="ccard-skills"><span>SQL</span><span>Python</span><span>Power BI</span><span>Excel</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="84"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.45s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=700&q=80&auto=format&fit=crop" alt="Mobile app developer"/><div class="ccard-badge">📱 In-Demand</div></div>
+      <div class="ccard-body"><h3>Mobile App Developer</h3><p class="ccard-sub">Android · iOS · React Native · Flutter</p><div class="ccard-sal">₹7L – ₹30L<span>/year</span></div><div class="ccard-meta"><span>📈 24% growth</span><span>🌍 Remote-friendly</span><span>⏱ 2–3 yrs</span></div><div class="ccard-skills"><span>Flutter</span><span>React Native</span><span>Swift</span><span>Kotlin</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="82"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.5s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80&auto=format&fit=crop" alt="Embedded systems engineer"/><div class="ccard-badge">🖥️ Niche</div></div>
+      <div class="ccard-body"><h3>Embedded Systems Engineer</h3><p class="ccard-sub">IoT · Firmware · Hardware · RTOS</p><div class="ccard-sal">₹8L – ₹30L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 On-site/Hybrid</span><span>⏱ 3–5 yrs</span></div><div class="ccard-skills"><span>C/C++</span><span>Arduino</span><span>RTOS</span><span>FPGA</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="76"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.55s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=700&q=80&auto=format&fit=crop" alt="Robotics engineer"/><div class="ccard-badge">🤖 Emerging</div></div>
+      <div class="ccard-body"><h3>Robotics Engineer</h3><p class="ccard-sub">Automation · ROS · Computer Vision</p><div class="ccard-sal">₹10L – ₹35L<span>/year</span></div><div class="ccard-meta"><span>📈 32% growth</span><span>🌍 Labs/On-site</span><span>⏱ 4–6 yrs</span></div><div class="ccard-skills"><span>ROS</span><span>Python</span><span>C++</span><span>Computer Vision</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="74"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.6s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=700&q=80&auto=format&fit=crop" alt="QA engineer"/><div class="ccard-badge">✅ Stable</div></div>
+      <div class="ccard-body"><h3>QA / Test Engineer</h3><p class="ccard-sub">Automation Testing · SDET · Quality</p><div class="ccard-sal">₹5L – ₹22L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Remote-friendly</span><span>⏱ 1–3 yrs</span></div><div class="ccard-skills"><span>Selenium</span><span>Cypress</span><span>Python</span><span>Jira</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.65s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=700&q=80&auto=format&fit=crop" alt="Network engineer"/><div class="ccard-badge">🌐 Core</div></div>
+      <div class="ccard-body"><h3>Network Engineer</h3><p class="ccard-sub">Cisco · SD-WAN · Network Security</p><div class="ccard-sal">₹6L – ₹24L<span>/year</span></div><div class="ccard-meta"><span>📈 12% growth</span><span>🌍 On-site/Remote</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>CCNA</span><span>Routing</span><span>Firewall</span><span>SD-WAN</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.7s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=700&q=80&auto=format&fit=crop" alt="Data engineer"/><div class="ccard-badge">🗄️ Backend</div></div>
+      <div class="ccard-body"><h3>Data Engineer</h3><p class="ccard-sub">ETL · Pipelines · Big Data · Spark</p><div class="ccard-sal">₹10L – ₹40L<span>/year</span></div><div class="ccard-meta"><span>📈 40% growth</span><span>🌍 Remote-friendly</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>Spark</span><span>Kafka</span><span>Airflow</span><span>Python</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="86"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <!-- ====== DESIGN ====== -->
+    <div class="ccard reveal" data-cat="design" style="--d:0s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=700&q=80&auto=format&fit=crop" alt="UX designer"/><div class="ccard-badge">✨ Creative</div></div>
+      <div class="ccard-body"><h3>UX / UI Designer</h3><p class="ccard-sub">User Experience · Interaction Design</p><div class="ccard-sal">₹6L – ₹28L<span>/year</span></div><div class="ccard-meta"><span>📈 22% growth</span><span>🌍 Remote-friendly</span><span>⏱ 1–3 yrs</span></div><div class="ccard-skills"><span>Figma</span><span>Sketch</span><span>Prototyping</span><span>Research</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="design" style="--d:.08s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=700&q=80&auto=format&fit=crop" alt="Graphic designer"/><div class="ccard-badge">🎨 Artistic</div></div>
+      <div class="ccard-body"><h3>Graphic Designer</h3><p class="ccard-sub">Visual Communication · Branding · Print</p><div class="ccard-sal">₹4L – ₹16L<span>/year</span></div><div class="ccard-meta"><span>📈 12% growth</span><span>🌍 Freelance/Hybrid</span><span>⏱ 1–2 yrs</span></div><div class="ccard-skills"><span>Illustrator</span><span>Photoshop</span><span>InDesign</span><span>Figma</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="68"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="design" style="--d:.16s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=700&q=80&auto=format&fit=crop" alt="Motion designer"/><div class="ccard-badge">🎬 Dynamic</div></div>
+      <div class="ccard-body"><h3>Motion Designer</h3><p class="ccard-sub">Animation · After Effects · 3D · Video</p><div class="ccard-sal">₹5L – ₹20L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 Remote/Freelance</span><span>⏱ 1–3 yrs</span></div><div class="ccard-skills"><span>After Effects</span><span>Cinema 4D</span><span>Blender</span><span>Premiere</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="design" style="--d:.24s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1483058712412-4245e9b90334?w=700&q=80&auto=format&fit=crop" alt="Brand strategist"/><div class="ccard-badge">✨ Strategic</div></div>
+      <div class="ccard-body"><h3>Brand Strategist</h3><p class="ccard-sub">Brand Identity · Strategy · Positioning</p><div class="ccard-sal">₹7L – ₹24L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Hybrid</span><span>⏱ 3–5 yrs</span></div><div class="ccard-skills"><span>Brand Strategy</span><span>Research</span><span>Figma</span><span>Storytelling</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="73"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="design" style="--d:.32s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80&auto=format&fit=crop" alt="Architect"/><div class="ccard-badge">🏛️ Prestige</div></div>
+      <div class="ccard-body"><h3>Architect</h3><p class="ccard-sub">Building Design · Urban Planning · BIM</p><div class="ccard-sal">₹5L – ₹22L<span>/year</span></div><div class="ccard-meta"><span>📈 14% growth</span><span>🌍 On-site/Studio</span><span>⏱ 5 yrs (B.Arch)</span></div><div class="ccard-skills"><span>AutoCAD</span><span>Revit</span><span>SketchUp</span><span>BIM</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="66"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="design" style="--d:.4s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=700&q=80&auto=format&fit=crop" alt="Game designer"/><div class="ccard-badge">🎮 Fun</div></div>
+      <div class="ccard-body"><h3>Game Designer</h3><p class="ccard-sub">Game Mechanics · Unity · Level Design</p><div class="ccard-sal">₹6L – ₹26L<span>/year</span></div><div class="ccard-meta"><span>📈 22% growth</span><span>🌍 Remote/Studio</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>Unity</span><span>Unreal</span><span>C#</span><span>Game Design</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="71"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="design" style="--d:.48s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80&auto=format&fit=crop" alt="Interior designer"/><div class="ccard-badge">🏠 Lifestyle</div></div>
+      <div class="ccard-body"><h3>Interior Designer</h3><p class="ccard-sub">Space Planning · Decor · 3D Rendering</p><div class="ccard-sal">₹4L – ₹18L<span>/year</span></div><div class="ccard-meta"><span>📈 15% growth</span><span>🌍 Studio/Freelance</span><span>⏱ 3–4 yrs</span></div><div class="ccard-skills"><span>AutoCAD</span><span>3ds Max</span><span>Revit</span><span>SketchUp</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="64"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="design" style="--d:.56s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=700&q=80&auto=format&fit=crop" alt="Creative director"/><div class="ccard-badge">👑 Senior</div></div>
+      <div class="ccard-body"><h3>Creative Director</h3><p class="ccard-sub">Brand Vision · Team Leadership · Campaigns</p><div class="ccard-sal">₹14L – ₹50L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Agency/In-house</span><span>⏱ 8–12 yrs</span></div><div class="ccard-skills"><span>Creative Strategy</span><span>Leadership</span><span>Figma</span><span>Campaigns</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="77"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <!-- ====== BUSINESS ====== -->
+    <div class="ccard reveal" data-cat="business" style="--d:0s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=700&q=80&auto=format&fit=crop" alt="Product manager"/><div class="ccard-badge">⭐ Top Pick</div></div>
+      <div class="ccard-body"><h3>Product Manager</h3><p class="ccard-sub">Strategy · Roadmap · Cross-functional</p><div class="ccard-sal">₹12L – ₹55L<span>/year</span></div><div class="ccard-meta"><span>📈 30% growth</span><span>🌍 Hybrid</span><span>⏱ 3–6 yrs</span></div><div class="ccard-skills"><span>Strategy</span><span>Analytics</span><span>Agile</span><span>Leadership</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="business" style="--d:.08s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=700&q=80&auto=format&fit=crop" alt="Digital marketer"/><div class="ccard-badge">🌟 Growing</div></div>
+      <div class="ccard-body"><h3>Digital Marketing Manager</h3><p class="ccard-sub">SEO · Paid Ads · Content Strategy</p><div class="ccard-sal">₹5L – ₹22L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Fully remote</span><span>⏱ 1–2 yrs</span></div><div class="ccard-skills"><span>Google Ads</span><span>Analytics</span><span>SEO</span><span>Social</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="business" style="--d:.16s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=700&q=80&auto=format&fit=crop" alt="Management consultant"/><div class="ccard-badge">💼 Elite</div></div>
+      <div class="ccard-body"><h3>Management Consultant</h3><p class="ccard-sub">Strategy · Transformation · Advisory</p><div class="ccard-sal">₹12L – ₹50L<span>/year</span></div><div class="ccard-meta"><span>📈 26% growth</span><span>🌍 Travel-heavy</span><span>⏱ 3–5 yrs</span></div><div class="ccard-skills"><span>Strategy</span><span>Excel</span><span>Presentations</span><span>Analysis</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="83"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="business" style="--d:.24s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&q=80&auto=format&fit=crop" alt="HR business partner"/><div class="ccard-badge">🤝 People</div></div>
+      <div class="ccard-body"><h3>HR Business Partner</h3><p class="ccard-sub">Talent · Culture · People Ops</p><div class="ccard-sal">₹7L – ₹24L<span>/year</span></div><div class="ccard-meta"><span>📈 15% growth</span><span>🌍 Hybrid</span><span>⏱ 3–5 yrs</span></div><div class="ccard-skills"><span>HRMS</span><span>Labour Law</span><span>Analytics</span><span>DEI</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="business" style="--d:.32s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=80&auto=format&fit=crop" alt="Business analyst"/><div class="ccard-badge">📋 Bridge</div></div>
+      <div class="ccard-body"><h3>Business Analyst</h3><p class="ccard-sub">Requirements · Process · Stakeholders</p><div class="ccard-sal">₹6L – ₹22L<span>/year</span></div><div class="ccard-meta"><span>📈 22% growth</span><span>🌍 Hybrid</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>SQL</span><span>Excel</span><span>Agile</span><span>UML</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="business" style="--d:.4s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80&auto=format&fit=crop" alt="Entrepreneur"/><div class="ccard-badge">🚀 Founder</div></div>
+      <div class="ccard-body"><h3>Entrepreneur / Startup Founder</h3><p class="ccard-sub">Venture · MVP · Fundraising · Team</p><div class="ccard-sal">₹0 – ₹Cr+<span>/year</span></div><div class="ccard-meta"><span>📈 Limitless</span><span>🌍 Anywhere</span><span>⏱ 2–5 yrs</span></div><div class="ccard-skills"><span>Vision</span><span>Leadership</span><span>Finance</span><span>Sales</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Risk vs Reward</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="95"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="business" style="--d:.48s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80&auto=format&fit=crop" alt="Supply chain manager"/><div class="ccard-badge">🔗 Logistics</div></div>
+      <div class="ccard-body"><h3>Supply Chain Manager</h3><p class="ccard-sub">Logistics · Procurement · Operations</p><div class="ccard-sal">₹8L – ₹28L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 On-site/Hybrid</span><span>⏱ 3–5 yrs</span></div><div class="ccard-skills"><span>SAP</span><span>Excel</span><span>Forecasting</span><span>Procurement</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="74"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="business" style="--d:.56s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=700&q=80&auto=format&fit=crop" alt="Sales manager"/><div class="ccard-badge">💰 Commission</div></div>
+      <div class="ccard-body"><h3>Sales Manager</h3><p class="ccard-sub">B2B Sales · CRM · Revenue Growth</p><div class="ccard-sal">₹8L – ₹35L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Field/Hybrid</span><span>⏱ 2–5 yrs</span></div><div class="ccard-skills"><span>CRM (Salesforce)</span><span>Negotiation</span><span>Pipeline</span><span>Excel</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="76"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <!-- ====== FINANCE ====== -->
+    <div class="ccard reveal" data-cat="finance" style="--d:0s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700&q=80&auto=format&fit=crop" alt="Investment banker"/><div class="ccard-badge">🏦 Prestige</div></div>
+      <div class="ccard-body"><h3>Investment Banker</h3><p class="ccard-sub">M&A · Capital Markets · Valuation</p><div class="ccard-sal">₹14L – ₹80L<span>/year</span></div><div class="ccard-meta"><span>📈 15% growth</span><span>🌍 Office-heavy</span><span>⏱ 4–6 yrs</span></div><div class="ccard-skills"><span>Financial Modelling</span><span>Excel</span><span>Valuation</span><span>Bloomberg</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="finance" style="--d:.08s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&q=80&auto=format&fit=crop" alt="Chartered accountant"/><div class="ccard-badge">📒 Respected</div></div>
+      <div class="ccard-body"><h3>Chartered Accountant</h3><p class="ccard-sub">Audit · Tax · Financial Compliance</p><div class="ccard-sal">₹7L – ₹30L<span>/year</span></div><div class="ccard-meta"><span>📈 14% growth</span><span>🌍 Office/Firm</span><span>⏱ 4–5 yrs (CA)</span></div><div class="ccard-skills"><span>Accounting</span><span>GST</span><span>Tally</span><span>Audit</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="83"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="finance" style="--d:.16s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=700&q=80&auto=format&fit=crop" alt="Financial analyst"/><div class="ccard-badge">📈 Core</div></div>
+      <div class="ccard-body"><h3>Financial Analyst</h3><p class="ccard-sub">FP&A · Budgeting · Forecasting</p><div class="ccard-sal">₹6L – ₹22L<span>/year</span></div><div class="ccard-meta"><span>📈 16% growth</span><span>🌍 Hybrid</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>Excel</span><span>Power BI</span><span>SQL</span><span>Finance</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="finance" style="--d:.24s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700&q=80&auto=format&fit=crop" alt="Portfolio manager"/><div class="ccard-badge">💹 Wealth</div></div>
+      <div class="ccard-body"><h3>Portfolio Manager</h3><p class="ccard-sub">Asset Management · CFA · Investments</p><div class="ccard-sal">₹15L – ₹70L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Office-based</span><span>⏱ 5–8 yrs</span></div><div class="ccard-skills"><span>CFA</span><span>Bloomberg</span><span>Portfolio Theory</span><span>Risk</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="79"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="finance" style="--d:.32s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80&auto=format&fit=crop" alt="Risk manager"/><div class="ccard-badge">🛡️ Safe</div></div>
+      <div class="ccard-body"><h3>Risk Manager</h3><p class="ccard-sub">Credit Risk · Market Risk · Basel</p><div class="ccard-sal">₹10L – ₹40L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 Office-based</span><span>⏱ 4–6 yrs</span></div><div class="ccard-skills"><span>Risk Models</span><span>FRM</span><span>Basel III</span><span>Excel</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="77"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="finance" style="--d:.4s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&q=80&auto=format&fit=crop" alt="Actuary"/><div class="ccard-badge">🎲 Niche</div></div>
+      <div class="ccard-body"><h3>Actuary</h3><p class="ccard-sub">Insurance · Pension · Statistical Risk</p><div class="ccard-sal">₹8L – ₹28L<span>/year</span></div><div class="ccard-meta"><span>📈 15% growth</span><span>🌍 Office/Hybrid</span><span>⏱ 5–8 yrs</span></div><div class="ccard-skills"><span>Statistics</span><span>R/Python</span><span>Actuarial Exams</span><span>Excel</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="74"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="finance" style="--d:.48s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=700&q=80&auto=format&fit=crop" alt="Wealth manager"/><div class="ccard-badge">💎 HNI</div></div>
+      <div class="ccard-body"><h3>Wealth Manager</h3><p class="ccard-sub">HNI Advisory · Portfolio · Tax Planning</p><div class="ccard-sal">₹10L – ₹50L<span>/year</span></div><div class="ccard-meta"><span>📈 22% growth</span><span>🌍 Client-facing</span><span>⏱ 4–6 yrs</span></div><div class="ccard-skills"><span>CFP</span><span>Investment Planning</span><span>Tax</span><span>CRM</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="76"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <!-- ====== HEALTHCARE ====== -->
+    <div class="ccard reveal" data-cat="healthcare" style="--d:0s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=700&q=80&auto=format&fit=crop" alt="Medical doctor"/><div class="ccard-badge">👨‍⚕️ Noble</div></div>
+      <div class="ccard-body"><h3>Medical Doctor (MBBS)</h3><p class="ccard-sub">General Practice · Specialist · Surgeon</p><div class="ccard-sal">₹8L – ₹60L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 Hospital/Clinic</span><span>⏱ 5+ yrs (MBBS)</span></div><div class="ccard-skills"><span>Clinical Skills</span><span>Diagnosis</span><span>Surgery</span><span>NEET PG</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="92"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="healthcare" style="--d:.08s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700&q=80&auto=format&fit=crop" alt="Healthcare data analyst"/><div class="ccard-badge">💙 Meaningful</div></div>
+      <div class="ccard-body"><h3>Healthcare Data Analyst</h3><p class="ccard-sub">Health IT · Clinical Informatics</p><div class="ccard-sal">₹7L – ₹24L<span>/year</span></div><div class="ccard-meta"><span>📈 38% growth</span><span>🌍 Hybrid</span><span>⏱ 2–3 yrs</span></div><div class="ccard-skills"><span>SQL</span><span>Python</span><span>Epic EHR</span><span>Statistics</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="82"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="healthcare" style="--d:.16s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=700&q=80&auto=format&fit=crop" alt="Biotech researcher"/><div class="ccard-badge">🔬 Future</div></div>
+      <div class="ccard-body"><h3>Biotech Researcher</h3><p class="ccard-sub">Genomics · Drug Discovery · Lab Science</p><div class="ccard-sal">₹8L – ₹32L<span>/year</span></div><div class="ccard-meta"><span>📈 28% growth</span><span>🌍 Lab / Hybrid</span><span>⏱ 4–8 yrs</span></div><div class="ccard-skills"><span>Biology</span><span>Python</span><span>CRISPR</span><span>Data Analysis</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="86"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="healthcare" style="--d:.24s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80&auto=format&fit=crop" alt="Physiotherapist"/><div class="ccard-badge">🦾 Active</div></div>
+      <div class="ccard-body"><h3>Physiotherapist</h3><p class="ccard-sub">Musculoskeletal · Sports PT · Neuro</p><div class="ccard-sal">₹4L – ₹14L<span>/year</span></div><div class="ccard-meta"><span>📈 22% growth</span><span>🌍 Clinic/Hospital</span><span>⏱ 4 yrs (BPT)</span></div><div class="ccard-skills"><span>Manual Therapy</span><span>Electrotherapy</span><span>Assessment</span><span>Rehab</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="74"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="healthcare" style="--d:.32s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=700&q=80&auto=format&fit=crop" alt="Clinical psychologist"/><div class="ccard-badge">🧠 Healing</div></div>
+      <div class="ccard-body"><h3>Clinical Psychologist</h3><p class="ccard-sub">Mental Health · Therapy · Assessment</p><div class="ccard-sal">₹5L – ₹18L<span>/year</span></div><div class="ccard-meta"><span>📈 25% growth</span><span>🌍 Clinic/Remote</span><span>⏱ 5–6 yrs</span></div><div class="ccard-skills"><span>CBT</span><span>Psychotherapy</span><span>Assessment</span><span>Counseling</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="healthcare" style="--d:.4s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=700&q=80&auto=format&fit=crop" alt="Biomedical engineer"/><div class="ccard-badge">⚕️ Tech+Health</div></div>
+      <div class="ccard-body"><h3>Biomedical Engineer</h3><p class="ccard-sub">Medical Devices · Imaging · R&D</p><div class="ccard-sal">₹6L – ₹24L<span>/year</span></div><div class="ccard-meta"><span>📈 26% growth</span><span>🌍 Lab/On-site</span><span>⏱ 4 yrs (B.Tech)</span></div><div class="ccard-skills"><span>Medical Devices</span><span>Coding</span><span>Biomechanics</span><span>CAD</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="76"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="healthcare" style="--d:.48s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=700&q=80&auto=format&fit=crop" alt="Pharmacist"/><div class="ccard-badge">💊 Essential</div></div>
+      <div class="ccard-body"><h3>Pharmacist</h3><p class="ccard-sub">Drug Dispensing · Clinical Pharmacy · R&D</p><div class="ccard-sal">₹4L – ₹16L<span>/year</span></div><div class="ccard-meta"><span>📈 14% growth</span><span>🌍 Hospital/Retail</span><span>⏱ 4 yrs (B.Pharma)</span></div><div class="ccard-skills"><span>Pharmacology</span><span>Drug Interaction</span><span>Clinical Skills</span><span>Compliance</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="healthcare" style="--d:.56s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=700&q=80&auto=format&fit=crop" alt="Nutritionist"/><div class="ccard-badge">🥗 Wellness</div></div>
+      <div class="ccard-body"><h3>Nutritionist / Dietitian</h3><p class="ccard-sub">Clinical Nutrition · Sports Diet · Wellness</p><div class="ccard-sal">₹4L – ₹14L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 Clinic/Online</span><span>⏱ 3–4 yrs</span></div><div class="ccard-skills"><span>Nutrition Science</span><span>Counseling</span><span>Assessment</span><span>Research</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="66"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <!-- ====== ENGINEERING ====== -->
+    <div class="ccard reveal" data-cat="engineering" style="--d:0s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80&auto=format&fit=crop" alt="Civil engineer"/><div class="ccard-badge">🏗️ Stable</div></div>
+      <div class="ccard-body"><h3>Civil Engineer</h3><p class="ccard-sub">Infrastructure · Construction · Design</p><div class="ccard-sal">₹5L – ₹20L<span>/year</span></div><div class="ccard-meta"><span>📈 16% growth</span><span>🌍 On-site</span><span>⏱ 4+ yrs</span></div><div class="ccard-skills"><span>AutoCAD</span><span>BIM</span><span>Structural Analysis</span><span>Estimation</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="engineering" style="--d:.08s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=700&q=80&auto=format&fit=crop" alt="Mechanical engineer"/><div class="ccard-badge">⚙️ Core</div></div>
+      <div class="ccard-body"><h3>Mechanical Engineer</h3><p class="ccard-sub">Manufacturing · Design · Thermodynamics</p><div class="ccard-sal">₹5L – ₹20L<span>/year</span></div><div class="ccard-meta"><span>📈 12% growth</span><span>🌍 On-site/Plant</span><span>⏱ 4 yrs (B.Tech)</span></div><div class="ccard-skills"><span>SolidWorks</span><span>AutoCAD</span><span>ANSYS</span><span>GD&T</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="68"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="engineering" style="--d:.16s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700&q=80&auto=format&fit=crop" alt="Electrical engineer"/><div class="ccard-badge">⚡ Powered</div></div>
+      <div class="ccard-body"><h3>Electrical Engineer</h3><p class="ccard-sub">Power Systems · Electronics · EV</p><div class="ccard-sal">₹5L – ₹22L<span>/year</span></div><div class="ccard-meta"><span>📈 16% growth</span><span>🌍 Plant/On-site</span><span>⏱ 4 yrs (B.Tech)</span></div><div class="ccard-skills"><span>MATLAB</span><span>PLC</span><span>Power Systems</span><span>Circuit Design</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="engineering" style="--d:.24s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=700&q=80&auto=format&fit=crop" alt="Electronics engineer"/><div class="ccard-badge">📡 Innovation</div></div>
+      <div class="ccard-body"><h3>Electronics & Communication Eng.</h3><p class="ccard-sub">VLSI · Semiconductors · Signal Processing</p><div class="ccard-sal">₹5L – ₹25L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Lab/Office</span><span>⏱ 4 yrs (B.Tech)</span></div><div class="ccard-skills"><span>VLSI</span><span>Verilog</span><span>FPGA</span><span>Signal Processing</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="74"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="engineering" style="--d:.32s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1597733336794-12d05021d510?w=700&q=80&auto=format&fit=crop" alt="Chemical engineer"/><div class="ccard-badge">🧪 Process</div></div>
+      <div class="ccard-body"><h3>Chemical Engineer</h3><p class="ccard-sub">Process Design · Pharma · Petrochemicals</p><div class="ccard-sal">₹5L – ₹22L<span>/year</span></div><div class="ccard-meta"><span>📈 14% growth</span><span>🌍 Plant/Lab</span><span>⏱ 4 yrs (B.Tech)</span></div><div class="ccard-skills"><span>Process Simulation</span><span>Aspen</span><span>Safety</span><span>R&D</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="66"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="engineering" style="--d:.4s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?w=700&q=80&auto=format&fit=crop" alt="Aerospace engineer"/><div class="ccard-badge">🚀 Sky-High</div></div>
+      <div class="ccard-body"><h3>Aerospace Engineer</h3><p class="ccard-sub">Aircraft · Spacecraft · Defence · ISRO</p><div class="ccard-sal">₹8L – ₹30L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Specialised</span><span>⏱ 4–6 yrs</span></div><div class="ccard-skills"><span>MATLAB</span><span>CFD</span><span>CAD</span><span>Aerodynamics</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <!-- ====== EDUCATION ====== -->
+    <div class="ccard reveal" data-cat="education" style="--d:0s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&q=80&auto=format&fit=crop" alt="Instructional designer"/><div class="ccard-badge">📚 Purpose</div></div>
+      <div class="ccard-body"><h3>Instructional Designer</h3><p class="ccard-sub">EdTech · Curriculum · E-learning</p><div class="ccard-sal">₹5L – ₹18L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 Remote-friendly</span><span>⏱ 1–3 yrs</span></div><div class="ccard-skills"><span>Articulate</span><span>Canvas</span><span>Video</span><span>Curriculum Design</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="68"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="education" style="--d:.08s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=700&q=80&auto=format&fit=crop" alt="Education technologist"/><div class="ccard-badge">💡 EdTech</div></div>
+      <div class="ccard-body"><h3>Education Technologist</h3><p class="ccard-sub">LMS · Digital Learning · AI in Education</p><div class="ccard-sal">₹7L – ₹26L<span>/year</span></div><div class="ccard-meta"><span>📈 28% growth</span><span>🌍 Remote-friendly</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>LMS Admin</span><span>SCORM</span><span>Video Production</span><span>Analytics</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="74"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="education" style="--d:.16s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=700&q=80&auto=format&fit=crop" alt="Teacher"/><div class="ccard-badge">👩‍🏫 Impact</div></div>
+      <div class="ccard-body"><h3>School / College Teacher</h3><p class="ccard-sub">K–12 · Higher Ed · Subject Specialist</p><div class="ccard-sal">₹3L – ₹14L<span>/year</span></div><div class="ccard-meta"><span>📈 12% growth</span><span>🌍 On-campus</span><span>⏱ B.Ed required</span></div><div class="ccard-skills"><span>Subject Expertise</span><span>Pedagogy</span><span>Communication</span><span>Assessment</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Stable</span></div><div class="skill-bar"><div class="skill-fill" data-pct="65"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="education" style="--d:.24s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&q=80&auto=format&fit=crop" alt="University professor"/><div class="ccard-badge">🎓 Academic</div></div>
+      <div class="ccard-body"><h3>University Professor</h3><p class="ccard-sub">Research · Teaching · Publications</p><div class="ccard-sal">₹8L – ₹30L<span>/year</span></div><div class="ccard-meta"><span>📈 10% growth</span><span>🌍 On-campus</span><span>⏱ PhD required</span></div><div class="ccard-skills"><span>Research</span><span>Publications</span><span>Mentoring</span><span>Grants</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Stable</span></div><div class="skill-bar"><div class="skill-fill" data-pct="62"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="education" style="--d:.32s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80&auto=format&fit=crop" alt="Corporate trainer"/><div class="ccard-badge">🎤 Speaker</div></div>
+      <div class="ccard-body"><h3>Corporate Trainer / L&D</h3><p class="ccard-sub">Training Design · Facilitation · Coaching</p><div class="ccard-sal">₹5L – ₹18L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 On-site/Remote</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>Facilitation</span><span>Coaching</span><span>L&D Strategy</span><span>LMS</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <!-- ====== LAW & POLICY ====== -->
+    <div class="ccard reveal" data-cat="law" style="--d:0s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=700&q=80&auto=format&fit=crop" alt="Corporate lawyer"/><div class="ccard-badge">⚖️ Prestige</div></div>
+      <div class="ccard-body"><h3>Corporate Lawyer</h3><p class="ccard-sub">M&A · Securities Law · Contracts</p><div class="ccard-sal">₹6L – ₹35L<span>/year</span></div><div class="ccard-meta"><span>📈 14% growth</span><span>🌍 Firm/In-house</span><span>⏱ 5–6 yrs (LLB)</span></div><div class="ccard-skills"><span>Contract Drafting</span><span>SEBI</span><span>Due Diligence</span><span>Litigation</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="law" style="--d:.08s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80&auto=format&fit=crop" alt="Policy analyst"/><div class="ccard-badge">📜 Civic</div></div>
+      <div class="ccard-body"><h3>Policy Analyst</h3><p class="ccard-sub">Public Policy · Research · Government</p><div class="ccard-sal">₹6L – ₹20L<span>/year</span></div><div class="ccard-meta"><span>📈 12% growth</span><span>🌍 Government/Think-tank</span><span>⏱ Masters required</span></div><div class="ccard-skills"><span>Policy Research</span><span>Data Analysis</span><span>Writing</span><span>Economics</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="64"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="law" style="--d:.16s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=700&q=80&auto=format&fit=crop" alt="IAS officer"/><div class="ccard-badge">🇮🇳 Elite</div></div>
+      <div class="ccard-body"><h3>IAS / IPS Officer (Civil Services)</h3><p class="ccard-sub">UPSC · Administration · Governance</p><div class="ccard-sal">₹8L – ₹25L<span>/year</span></div><div class="ccard-meta"><span>📈 Stable demand</span><span>🌍 Pan-India posting</span><span>⏱ UPSC Exam</span></div><div class="ccard-skills"><span>General Studies</span><span>Essay Writing</span><span>Current Affairs</span><span>Personality</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Prestige</span><span>Nation's Highest</span></div><div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="law" style="--d:.24s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80&auto=format&fit=crop" alt="Environmental lawyer"/><div class="ccard-badge">🌿 Ethical</div></div>
+      <div class="ccard-body"><h3>Environmental Lawyer</h3><p class="ccard-sub">ESG · Climate Law · Green Policy</p><div class="ccard-sal">₹6L – ₹24L<span>/year</span></div><div class="ccard-meta"><span>📈 22% growth</span><span>🌍 NGO/Firm/Govt</span><span>⏱ 5–6 yrs (LLB)</span></div><div class="ccard-skills"><span>Environmental Law</span><span>NGTT</span><span>Policy</span><span>Litigation</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="law" style="--d:.32s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80&auto=format&fit=crop" alt="Compliance officer"/><div class="ccard-badge">📋 Governance</div></div>
+      <div class="ccard-body"><h3>Compliance Officer</h3><p class="ccard-sub">Regulatory · SEBI · RBI · Risk</p><div class="ccard-sal">₹7L – ₹28L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Office-based</span><span>⏱ 3–5 yrs</span></div><div class="ccard-skills"><span>Regulatory Framework</span><span>SEBI</span><span>Audit</span><span>Risk</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="73"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <!-- ====== MEDIA & ARTS ====== -->
+    <div class="ccard reveal" data-cat="media" style="--d:0s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700&q=80&auto=format&fit=crop" alt="Journalist"/><div class="ccard-badge">📰 Truth</div></div>
+      <div class="ccard-body"><h3>Journalist</h3><p class="ccard-sub">Print · Digital · Broadcast · Investigative</p><div class="ccard-sal">₹4L – ₹18L<span>/year</span></div><div class="ccard-meta"><span>📈 10% growth</span><span>🌍 Field/Remote</span><span>⏱ 1–3 yrs</span></div><div class="ccard-skills"><span>Writing</span><span>Fact-checking</span><span>SEO</span><span>Video</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Stable</span></div><div class="skill-bar"><div class="skill-fill" data-pct="62"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="media" style="--d:.08s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=700&q=80&auto=format&fit=crop" alt="Content creator"/><div class="ccard-badge">🎥 Creator</div></div>
+      <div class="ccard-body"><h3>Content Creator / Influencer</h3><p class="ccard-sub">YouTube · Instagram · Podcasting</p><div class="ccard-sal">₹2L – ₹50L+<span>/year</span></div><div class="ccard-meta"><span>📈 Explosive growth</span><span>🌍 Fully remote</span><span>⏱ 1–3 yrs</span></div><div class="ccard-skills"><span>Video Editing</span><span>Analytics</span><span>Storytelling</span><span>SEO</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Booming</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="media" style="--d:.16s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=700&q=80&auto=format&fit=crop" alt="Film director"/><div class="ccard-badge">🎬 Vision</div></div>
+      <div class="ccard-body"><h3>Film / Video Director</h3><p class="ccard-sub">Narrative · Commercial · Documentary</p><div class="ccard-sal">₹5L – ₹40L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Studio/Freelance</span><span>⏱ 3–6 yrs</span></div><div class="ccard-skills"><span>Cinematography</span><span>Editing</span><span>Storytelling</span><span>Pre-production</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="68"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="media" style="--d:.24s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=700&q=80&auto=format&fit=crop" alt="Musician"/><div class="ccard-badge">🎵 Artistry</div></div>
+      <div class="ccard-body"><h3>Music Producer / Sound Engineer</h3><p class="ccard-sub">Bollywood · Independent · Live Sound</p><div class="ccard-sal">₹4L – ₹30L<span>/year</span></div><div class="ccard-meta"><span>📈 16% growth</span><span>🌍 Studio/Remote</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>DAW (Ableton)</span><span>Mixing</span><span>Mastering</span><span>Music Theory</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="66"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="media" style="--d:.32s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1523301343968-6a6ebf63c672?w=700&q=80&auto=format&fit=crop" alt="PR manager"/><div class="ccard-badge">📢 PR</div></div>
+      <div class="ccard-body"><h3>Public Relations Manager</h3><p class="ccard-sub">Media Relations · Crisis Comms · Brand PR</p><div class="ccard-sal">₹6L – ₹20L<span>/year</span></div><div class="ccard-meta"><span>📈 14% growth</span><span>🌍 Agency/In-house</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>Media Relations</span><span>Crisis Comms</span><span>Writing</span><span>Storytelling</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="65"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="media" style="--d:.4s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&q=80&auto=format&fit=crop" alt="Copywriter"/><div class="ccard-badge">✍️ Words</div></div>
+      <div class="ccard-body"><h3>Copywriter / Content Writer</h3><p class="ccard-sub">Ad Copy · Blog · Social · Brand Voice</p><div class="ccard-sal">₹4L – ₹18L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 Fully Remote</span><span>⏱ 1–2 yrs</span></div><div class="ccard-skills"><span>SEO Writing</span><span>Copywriting</span><span>Content Strategy</span><span>AI Tools</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="74"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <!-- ====== SCIENCE & RESEARCH ====== -->
+    <div class="ccard reveal" data-cat="science" style="--d:0s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=700&q=80&auto=format&fit=crop" alt="Research scientist"/><div class="ccard-badge">🔬 Discovery</div></div>
+      <div class="ccard-body"><h3>Research Scientist</h3><p class="ccard-sub">Physics · Chemistry · Biology · Applied</p><div class="ccard-sal">₹10L – ₹35L<span>/year</span></div><div class="ccard-meta"><span>📈 24% growth</span><span>🌍 Lab-based</span><span>⏱ PhD required</span></div><div class="ccard-skills"><span>Research Design</span><span>Statistical Analysis</span><span>Publications</span><span>Lab Skills</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="76"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="science" style="--d:.08s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1567427018141-0584cfcbf1b8?w=700&q=80&auto=format&fit=crop" alt="Environmental scientist"/><div class="ccard-badge">🌿 Green</div></div>
+      <div class="ccard-body"><h3>Environmental Scientist</h3><p class="ccard-sub">Ecology · Climate · Pollution Control</p><div class="ccard-sal">₹5L – ₹18L<span>/year</span></div><div class="ccard-meta"><span>📈 22% growth</span><span>🌍 Field/Lab</span><span>⏱ 3–5 yrs</span></div><div class="ccard-skills"><span>EIA</span><span>GIS</span><span>Environmental Law</span><span>Sampling</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="science" style="--d:.16s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?w=700&q=80&auto=format&fit=crop" alt="Bioinformatician"/><div class="ccard-badge">🧬 Genomics</div></div>
+      <div class="ccard-body"><h3>Bioinformatician</h3><p class="ccard-sub">Genomics · Drug Discovery · Computational Bio</p><div class="ccard-sal">₹8L – ₹28L<span>/year</span></div><div class="ccard-meta"><span>📈 32% growth</span><span>🌍 Lab/Remote</span><span>⏱ Masters/PhD</span></div><div class="ccard-skills"><span>Python/R</span><span>Next-Gen Sequencing</span><span>BLAST</span><span>Statistics</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="82"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="science" style="--d:.24s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=700&q=80&auto=format&fit=crop" alt="Epidemiologist"/><div class="ccard-badge">🦠 Public Health</div></div>
+      <div class="ccard-body"><h3>Epidemiologist</h3><p class="ccard-sub">Disease Patterns · Public Health · WHO</p><div class="ccard-sal">₹6L – ₹18L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 Government/NGO</span><span>⏱ Masters/PhD</span></div><div class="ccard-skills"><span>Biostatistics</span><span>R/Python</span><span>Epidemiology</span><span>Research</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="science" style="--d:.32s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=700&q=80&auto=format&fit=crop" alt="Material scientist"/><div class="ccard-badge">🧪 Advanced</div></div>
+      <div class="ccard-body"><h3>Material Scientist</h3><p class="ccard-sub">Nanomaterials · Composites · Semiconductors</p><div class="ccard-sal">₹7L – ₹26L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Lab/R&D</span><span>⏱ Masters/PhD</span></div><div class="ccard-skills"><span>Materials Characterisation</span><span>SEM/TEM</span><span>Python</span><span>Research</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="68"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="science" style="--d:.4s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=80&auto=format&fit=crop" alt="Quantitative analyst"/><div class="ccard-badge">🔢 Quant</div></div>
+      <div class="ccard-body"><h3>Quantitative Analyst</h3><p class="ccard-sub">Algorithmic Trading · Risk Models · Quant Finance</p><div class="ccard-sal">₹14L – ₹45L<span>/year</span></div><div class="ccard-meta"><span>📈 28% growth</span><span>🌍 Office-based</span><span>⏱ Masters in Quant</span></div><div class="ccard-skills"><span>Python/C++</span><span>Stochastic Calculus</span><span>ML</span><span>Bloomberg</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <!-- More additional careers to hit 100+ -->
+    <div class="ccard reveal" data-cat="business" style="--d:.6s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=700&q=80&auto=format&fit=crop" alt="Sustainability consultant"/><div class="ccard-badge">🌱 ESG</div></div>
+      <div class="ccard-body"><h3>Sustainability Consultant</h3><p class="ccard-sub">ESG · Carbon Accounting · CSR · TCFD</p><div class="ccard-sal">₹7L – ₹28L<span>/year</span></div><div class="ccard-meta"><span>📈 40% growth</span><span>🌍 Hybrid</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>ESG Reporting</span><span>LCA</span><span>TCFD</span><span>GRI Standards</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Explosive</span></div><div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.75s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80&auto=format&fit=crop" alt="Technical project manager"/><div class="ccard-badge">📋 Leadership</div></div>
+      <div class="ccard-body"><h3>Technical Project Manager</h3><p class="ccard-sub">Agile · Scrum · IT Delivery · Stakeholders</p><div class="ccard-sal">₹12L – ₹40L<span>/year</span></div><div class="ccard-meta"><span>📈 22% growth</span><span>🌍 Hybrid</span><span>⏱ 4–6 yrs</span></div><div class="ccard-skills"><span>PMP/PRINCE2</span><span>Jira</span><span>Agile</span><span>Risk Mgmt</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="81"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="business" style="--d:.7s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1512314889357-e157c22f938d?w=700&q=80&auto=format&fit=crop" alt="MBA graduate"/><div class="ccard-badge">🎓 MBA</div></div>
+      <div class="ccard-body"><h3>MBA Graduate (IIM / Top B-School)</h3><p class="ccard-sub">General Management · Consulting · Finance</p><div class="ccard-sal">₹12L – ₹60L<span>/year</span></div><div class="ccard-meta"><span>📈 High placement</span><span>🌍 India/Global</span><span>⏱ 2 yrs (MBA)</span></div><div class="ccard-skills"><span>Strategy</span><span>Finance</span><span>Marketing</span><span>Leadership</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="healthcare" style="--d:.6s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80&auto=format&fit=crop" alt="Occupational therapist"/><div class="ccard-badge">🖐️ Rehab</div></div>
+      <div class="ccard-body"><h3>Occupational Therapist</h3><p class="ccard-sub">Disability Rehabilitation · Ergonomics · Pediatrics</p><div class="ccard-sal">₹4L – ₹14L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 Hospital/Clinic</span><span>⏱ 4 yrs (BOT)</span></div><div class="ccard-skills"><span>Rehabilitation</span><span>Assessment</span><span>Adaptive Equipment</span><span>Therapy</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="65"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="science" style="--d:.48s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&q=80&auto=format&fit=crop" alt="Statistician"/><div class="ccard-badge">📐 Math</div></div>
+      <div class="ccard-body"><h3>Statistician</h3><p class="ccard-sub">Survey Design · Inference · Biostatistics</p><div class="ccard-sal">₹7L – ₹24L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 Various</span><span>⏱ Masters (Stats)</span></div><div class="ccard-skills"><span>R</span><span>Python</span><span>SPSS</span><span>Probability</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="73"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="media" style="--d:.48s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=700&q=80&auto=format&fit=crop" alt="Social media manager"/><div class="ccard-badge">📲 Viral</div></div>
+      <div class="ccard-body"><h3>Social Media Manager</h3><p class="ccard-sub">Instagram · YouTube · LinkedIn · Growth</p><div class="ccard-sal">₹4L – ₹16L<span>/year</span></div><div class="ccard-meta"><span>📈 22% growth</span><span>🌍 Remote-friendly</span><span>⏱ 1–2 yrs</span></div><div class="ccard-skills"><span>Meta Ads</span><span>Analytics</span><span>Content</span><span>Canva</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="74"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="business" style="--d:.8s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80&auto=format&fit=crop" alt="Venture capitalist"/><div class="ccard-badge">💎 Elite</div></div>
+      <div class="ccard-body"><h3>Venture Capitalist</h3><p class="ccard-sub">Deal Flow · Due Diligence · Portfolio Mgmt</p><div class="ccard-sal">₹20L – ₹1Cr+<span>/year</span></div><div class="ccard-meta"><span>📈 Startup boom</span><span>🌍 Major cities</span><span>⏱ 7–10 yrs exp.</span></div><div class="ccard-skills"><span>Financial Modelling</span><span>Startup Evaluation</span><span>Networking</span><span>Sector Research</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Selective</span></div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="engineering" style="--d:.48s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=700&q=80&auto=format&fit=crop" alt="Renewable energy engineer"/><div class="ccard-badge">☀️ Clean Energy</div></div>
+      <div class="ccard-body"><h3>Renewable Energy Engineer</h3><p class="ccard-sub">Solar · Wind · EV · Smart Grid</p><div class="ccard-sal">₹6L – ₹22L<span>/year</span></div><div class="ccard-meta"><span>📈 45% growth</span><span>🌍 On-site/Field</span><span>⏱ 4 yrs (B.Tech)</span></div><div class="ccard-skills"><span>PVsyst</span><span>SCADA</span><span>Power Systems</span><span>Grid Design</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="84"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.8s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=700&q=80&auto=format&fit=crop" alt="AR VR developer"/><div class="ccard-badge">🥽 Metaverse</div></div>
+      <div class="ccard-body"><h3>AR / VR Developer</h3><p class="ccard-sub">Unity · Unreal · Metaverse · Immersive</p><div class="ccard-sal">₹8L – ₹35L<span>/year</span></div><div class="ccard-meta"><span>📈 55% growth</span><span>🌍 Remote/Studio</span><span>⏱ 2–4 yrs</span></div><div class="ccard-skills"><span>Unity XR</span><span>ARCore</span><span>C#</span><span>3D Modelling</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Emerging</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="science" style="--d:.56s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80&auto=format&fit=crop" alt="Economist"/><div class="ccard-badge">💹 Policy</div></div>
+      <div class="ccard-body"><h3>Economist</h3><p class="ccard-sub">Macro/Micro · Policy · RBI/Finance Ministry</p><div class="ccard-sal">₹8L – ₹24L<span>/year</span></div><div class="ccard-meta"><span>📈 14% growth</span><span>🌍 Govt/Think-tank</span><span>⏱ Masters in Econ</span></div><div class="ccard-skills"><span>Econometrics</span><span>R/Stata</span><span>Policy Analysis</span><span>Research</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Steady</span></div><div class="skill-bar"><div class="skill-fill" data-pct="67"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="business" style="--d:.9s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?w=700&q=80&auto=format&fit=crop" alt="Event manager"/><div class="ccard-badge">🎪 Events</div></div>
+      <div class="ccard-body"><h3>Event Manager</h3><p class="ccard-sub">Corporate Events · Weddings · Conferences</p><div class="ccard-sal">₹4L – ₹16L<span>/year</span></div><div class="ccard-meta"><span>📈 18% growth</span><span>🌍 On-site/Travel</span><span>⏱ 1–3 yrs</span></div><div class="ccard-skills"><span>Project Mgmt</span><span>Budgeting</span><span>Vendor Mgmt</span><span>Marketing</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="68"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="healthcare" style="--d:.7s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=700&q=80&auto=format&fit=crop" alt="Social worker"/><div class="ccard-badge">💛 Community</div></div>
+      <div class="ccard-body"><h3>Social Worker</h3><p class="ccard-sub">Community Development · NGO · Welfare</p><div class="ccard-sal">₹3L – ₹10L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 Field-based</span><span>⏱ MSW required</span></div><div class="ccard-skills"><span>Community Work</span><span>Counseling</span><span>Grant Writing</span><span>Programme Design</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Social Impact</span><span>Maximum</span></div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="law" style="--d:.4s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80&auto=format&fit=crop" alt="IP attorney"/><div class="ccard-badge">💡 IP Law</div></div>
+      <div class="ccard-body"><h3>Intellectual Property Attorney</h3><p class="ccard-sub">Patents · Trademarks · Copyright · Tech Law</p><div class="ccard-sal">₹8L – ₹35L<span>/year</span></div><div class="ccard-meta"><span>📈 20% growth</span><span>🌍 Firm/In-house</span><span>⏱ LLB + Tech background</span></div><div class="ccard-skills"><span>Patent Drafting</span><span>IP Law</span><span>Tech Understanding</span><span>Litigation</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="76"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="education" style="--d:.4s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&q=80&auto=format&fit=crop" alt="School counselor"/><div class="ccard-badge">🏫 Guidance</div></div>
+      <div class="ccard-body"><h3>School Counselor / Psychologist</h3><p class="ccard-sub">Student Wellbeing · Career Guidance · Mental Health</p><div class="ccard-sal">₹3L – ₹10L<span>/year</span></div><div class="ccard-meta"><span>📈 25% growth</span><span>🌍 School/Clinic</span><span>⏱ Masters required</span></div><div class="ccard-skills"><span>Counseling</span><span>Assessment</span><span>CBT</span><span>Communication</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Growing</span></div><div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+    <div class="ccard reveal" data-cat="technology" style="--d:.85s">
+      <div class="ccard-img"><img src="https://images.unsplash.com/photo-1565106430482-8f6e74349ca1?w=700&q=80&auto=format&fit=crop" alt="Site reliability engineer"/><div class="ccard-badge">🔧 SRE</div></div>
+      <div class="ccard-body"><h3>Site Reliability Engineer (SRE)</h3><p class="ccard-sub">Uptime · Incident Mgmt · SLO/SLAs · Automation</p><div class="ccard-sal">₹15L – ₹50L<span>/year</span></div><div class="ccard-meta"><span>📈 35% growth</span><span>🌍 Remote-friendly</span><span>⏱ 3–5 yrs</span></div><div class="ccard-skills"><span>Python</span><span>Kubernetes</span><span>Observability</span><span>Incident Mgmt</span></div><div class="ccard-bar-wrap"><div class="ccard-bar-lbl"><span>Market Demand</span><span>Very High</span></div><div class="skill-bar"><div class="skill-fill" data-pct="87"></div></div></div><a href="assessment.html" class="ccard-btn">Find My Match →</a></div>
+    </div>
+
+  </div><!-- /careers-grid -->
+
+  <div class="no-res" id="noRes">
+    <p>🔍 No careers found for "<span id="noResTerm"></span>"</p>
+    <a href="assessment.html" class="btn-prime">Let AI Find My Match</a>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-bg"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1800&q=80&auto=format&fit=crop" alt="Professional career success"/><div class="cta-overlay"></div></div>
+  <div class="cta-inner">
+    <h2>Not sure which path is <em>right for you?</em></h2>
+    <p>Take our 5-minute AI assessment and get personalised career matches based on your unique profile — with Indian salary benchmarks.</p>
+    <div class="cta-btns"><a href="assessment.html" class="btn-prime">Take AI Assessment <span class="btn-arr">→</span></a></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top"><div class="footer-brand"><a href="index.html" class="nav-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="#00e5c8" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#00e5c8"/></svg>CareerPath</a><p>Empowering every individual to discover their ideal career through AI.</p></div><div class="footer-cols"><div class="fcol"><h4>Product</h4><a href="assessment.html">AI Assessment</a><a href="roadmap.html">Roadmap</a><a href="explore.html">Explore</a><a href="resources.html">Resources</a></div></div></div>
+  <div class="footer-bottom"><p>© 2025 CareerPath. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</footer>
+
+<div class="chatbot-fab" id="chatFab" onclick="openChatbot()" title="Open AI Advisor"><div class="fab-pulse"></div><div class="fab-icon"><div class="fab-icon-inner">💬</div><div class="fab-close">✕</div></div><span class="fab-label">AI Advisor</span></div>
+<div class="chatbot-win" id="chatWin">
+  <div class="chat-head"><div class="chat-av">🤖<div class="chat-online"></div></div><div class="chat-info"><strong>CareerPath AI</strong><span>Career Advisor · Online</span></div><button class="chat-x" onclick="closeChatbot()">✕</button></div>
+  <div class="chat-msgs" id="chatMsgs"><div class="cmsg bot"><div class="cbubble">👋 Exploring careers? Ask me about any role — Indian salary, skills, growth potential, and more!</div></div><div class="qreplies" id="qreplies"><button onclick="sendQ('Top paying tech jobs India?')">Top paying tech?</button><button onclick="sendQ('Best skills for 2025?')">Best skills 2025?</button><button onclick="sendQ('How to switch careers?')">Career switch?</button></div></div>
+  <div class="chat-input-row"><input id="chatIn" type="text" placeholder="Ask a career question…"/><button onclick="sendMsg()" class="chat-send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg></button></div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const cu=JSON.parse(localStorage.getItem('cp_current')||'null');
+if(cu){const nl=document.getElementById('navLoginBtn');if(nl)nl.style.display='none';}
+document.querySelectorAll('.do-logout').forEach(b=>b.addEventListener('click',()=>{localStorage.removeItem('cp_current');window.location.href='index.html';}));
+</script>
+<script src="chatbot.js"></script>
+</body>
+</html>

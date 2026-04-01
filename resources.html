@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Learning Resources — CareerPath</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="loader" class="loader"><div class="loader-box"><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="none" stroke="#00e5c8" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="200" class="hex-draw"/></svg><span class="loader-text">CareerPath</span><div class="loader-line"><div class="loader-fill"></div></div></div></div>
+<div id="cur" class="cur"></div><div id="cur2" class="cur2"></div>
+
+<nav id="nav" class="nav">
+  <a href="index.html" class="nav-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="#00e5c8" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#00e5c8"/></svg>CareerPath</a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li><li><a href="assessment.html">AI Assessment</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="resources.html" class="active">Resources</a></li></ul>
+  <div style="display:flex;align-items:center;gap:12px;margin-left:auto"><button class="theme-toggle" id="themeToggle">🌙</button><a href="login.html" class="nav-btn" id="navLoginBtn">Sign In</a></div>
+  <button class="nav-ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mobMenu"><button class="mob-close" id="mobClose">✕</button><ul><li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li><li><a href="assessment.html">AI Assessment</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="resources.html">Resources</a></li><li><a href="login.html" id="mobLoginBtn" class="mob-auth-link">Sign In</a></li><li><a href="profile.html" id="mobProfileBtn" class="mob-auth-link" style="display:none">My Profile</a></li><li><button type="button" id="mobLogoutBtn" class="mob-auth-btn do-logout" style="display:none">Sign Out</button></li></ul></div>
+
+<section class="page-hero">
+  <div class="ph-bg">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1800&q=80&auto=format&fit=crop" alt="Online learning education laptop study"/>
+    <div class="ph-overlay"></div>
+  </div>
+  <div class="ph-content">
+    <div class="why-label">Learning Hub</div>
+    <h1>Career <em>Resources</em></h1>
+    <p>Curated courses, tools, certifications and books to accelerate your career growth — all in one place.</p>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="res-wrap">
+  <div style="text-align:center;margin-bottom:56px">
+    <div class="why-label">Top Picks</div>
+    <h2 class="why-h2">Best Learning Platforms</h2>
+  </div>
+  <div class="plat-grid">
+
+    <div class="pcard reveal" style="--d:0s">
+      <div class="pcard-img"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80&auto=format&fit=crop" alt="Students learning together online courses"/></div>
+      <div class="pcard-body">
+        <div class="plogo" style="background:linear-gradient(135deg,#0056d2,#0ea5e9)">🎓</div>
+        <h3>Coursera</h3>
+        <p>World-class courses from Stanford, Google & IBM. Audit for free or earn industry certificates.</p>
+        <div class="ptags"><span>Free Audit</span><span>Certificates</span><span>All Levels</span></div>
+        <a href="#" class="plink">Visit Platform →</a>
+      </div>
+    </div>
+
+    <div class="pcard reveal" style="--d:.1s">
+      <div class="pcard-img"><img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=600&q=80&auto=format&fit=crop" alt="MIT Harvard university online edX education"/></div>
+      <div class="pcard-body">
+        <div class="plogo" style="background:linear-gradient(135deg,#7c3aed,#ec4899)">💡</div>
+        <h3>edX</h3>
+        <p>MicroMasters, Professional Certificates and full degrees from MIT, Harvard and 200+ universities.</p>
+        <div class="ptags"><span>MicroMasters</span><span>Free Audit</span><span>University</span></div>
+        <a href="#" class="plink">Visit Platform →</a>
+      </div>
+    </div>
+
+    <div class="pcard reveal" style="--d:.2s">
+      <div class="pcard-img"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80&auto=format&fit=crop" alt="Coding programming web development free"/></div>
+      <div class="pcard-body">
+        <div class="plogo" style="background:linear-gradient(135deg,#059669,#0d9488)">🆓</div>
+        <h3>freeCodeCamp</h3>
+        <p>100% free. Learn web development, data science and ML with hands-on projects and certifications.</p>
+        <div class="ptags"><span>100% Free</span><span>Projects</span><span>Tech Focus</span></div>
+        <a href="#" class="plink">Visit Platform →</a>
+      </div>
+    </div>
+
+    <div class="pcard reveal" style="--d:.3s">
+      <div class="pcard-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80&auto=format&fit=crop" alt="Data science analytics kaggle competition"/></div>
+      <div class="pcard-body">
+        <div class="plogo" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">📊</div>
+        <h3>Kaggle</h3>
+        <p>Free data science courses, real-world competitions and interactive notebooks. Best way to learn DS hands-on.</p>
+        <div class="ptags"><span>Data Science</span><span>Free</span><span>Competitions</span></div>
+        <a href="#" class="plink">Visit Platform →</a>
+      </div>
+    </div>
+
+    <div class="pcard reveal" style="--d:.4s">
+      <div class="pcard-img"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80&auto=format&fit=crop" alt="AWS cloud computing certification training"/></div>
+      <div class="pcard-body">
+        <div class="plogo" style="background:linear-gradient(135deg,#1e3a5f,#0ea5e9)">☁️</div>
+        <h3>AWS Skill Builder</h3>
+        <p>Official AWS training platform with hundreds of free digital courses on cloud computing and architecture.</p>
+        <div class="ptags"><span>Cloud</span><span>Free Tier</span><span>Certifications</span></div>
+        <a href="#" class="plink">Visit Platform →</a>
+      </div>
+    </div>
+
+    <div class="pcard reveal" style="--d:.5s">
+      <div class="pcard-img"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80&auto=format&fit=crop" alt="UX design course Google certificate Figma"/></div>
+      <div class="pcard-body">
+        <div class="plogo" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">🎨</div>
+        <h3>Google UX Design</h3>
+        <p>Google's official 6-month UX certificate on Coursera. Build a complete portfolio of UX design projects.</p>
+        <div class="ptags"><span>UX</span><span>Certificate</span><span>Beginner</span></div>
+        <a href="#" class="plink">Visit Platform →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div style="text-align:center;margin:80px 0 36px">
+    <div class="why-label">Industry Recognised</div>
+    <h2 class="why-h2">Top Certifications for 2025</h2>
+  </div>
+  <div class="cert-list">
+    <div class="cert-row reveal" style="--d:0s">
+      <div class="cert-ico">☁️</div>
+      <div class="cert-row-info">
+        <h4>AWS Solutions Architect — Associate</h4>
+        <p>Cloud Computing · Associate Level</p>
+        <div class="cert-row-meta"><span class="c-boost">+₹3L–₹8L avg salary boost</span><span class="c-time">~3 months prep</span></div>
+      </div>
+      <div class="cert-star">🔥</div>
+    </div>
+    <div class="cert-row reveal" style="--d:.08s">
+      <div class="cert-ico">🔒</div>
+      <div class="cert-row-info">
+        <h4>CompTIA Security+</h4>
+        <p>Cybersecurity · Entry Level · Vendor-Neutral</p>
+        <div class="cert-row-meta"><span class="c-boost">+₹2L–₹5L avg salary boost</span><span class="c-time">~2 months prep</span></div>
+      </div>
+      <div class="cert-star">⭐</div>
+    </div>
+    <div class="cert-row reveal" style="--d:.16s">
+      <div class="cert-ico">🤖</div>
+      <div class="cert-row-info">
+        <h4>Google Professional ML Engineer</h4>
+        <p>Machine Learning · Professional Level · Google Cloud</p>
+        <div class="cert-row-meta"><span class="c-boost">+₹5L–₹12L avg salary boost</span><span class="c-time">~6 months prep</span></div>
+      </div>
+      <div class="cert-star">🚀</div>
+    </div>
+    <div class="cert-row reveal" style="--d:.24s">
+      <div class="cert-ico">📱</div>
+      <div class="cert-row-info">
+        <h4>PMP — Project Management Professional</h4>
+        <p>Management · All industries · PMI Certified</p>
+        <div class="cert-row-meta"><span class="c-boost">+₹3L–₹7L avg salary boost</span><span class="c-time">~4 months prep</span></div>
+      </div>
+      <div class="cert-star">💎</div>
+    </div>
+    <div class="cert-row reveal" style="--d:.32s">
+      <div class="cert-ico">📊</div>
+      <div class="cert-row-info">
+        <h4>Google Data Analytics Certificate</h4>
+        <p>Data Analytics · Entry Level · 6 months</p>
+        <div class="cert-row-meta"><span class="c-boost">Entry into ₹6L–₹12L++ data roles</span><span class="c-time">~6 months</span></div>
+      </div>
+      <div class="cert-star">✨</div>
+    </div>
+    <div class="cert-row reveal" style="--d:.4s">
+      <div class="cert-ico">🎨</div>
+      <div class="cert-row-info">
+        <h4>Google UX Design Certificate</h4>
+        <p>UX Design · Entry Level · Portfolio included</p>
+        <div class="cert-row-meta"><span class="c-boost">Entry into ₹6L–₹12L++ design roles</span><span class="c-time">~6 months</span></div>
+      </div>
+      <div class="cert-star">🌟</div>
+    </div>
+  </div>
+
+  <!-- BOOKS -->
+  <div style="text-align:center;margin:80px 0 36px">
+    <div class="why-label">Must Read</div>
+    <h2 class="why-h2">Career-Changing Books</h2>
+  </div>
+  <div class="books-grid">
+    <div class="bcard reveal" style="--d:0s; --bclr:#00e5c8">
+      <div class="bcard-img"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=400&q=80&auto=format&fit=crop" alt="Programming code software development book"/></div>
+      <div class="bcard-body">
+        <h4>The Clean Coder</h4>
+        <p class="bcard-author">Robert C. Martin</p>
+        <p>The definitive guide to professional software craftsmanship and what it means to be a true professional developer.</p>
+      </div>
+    </div>
+    <div class="bcard reveal" style="--d:.1s; --bclr:#a855f7">
+      <div class="bcard-img"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=400&q=80&auto=format&fit=crop" alt="Product management strategy planning book"/></div>
+      <div class="bcard-body">
+        <h4>Inspired</h4>
+        <p class="bcard-author">Marty Cagan</p>
+        <p>How top technology companies create products people love. Essential reading for every PM and aspiring product leader.</p>
+      </div>
+    </div>
+    <div class="bcard reveal" style="--d:.2s; --bclr:#f0a500">
+      <div class="bcard-img"><img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&q=80&auto=format&fit=crop" alt="Data science business analytics charts"/></div>
+      <div class="bcard-body">
+        <h4>Data Science for Business</h4>
+        <p class="bcard-author">Provost & Fawcett</p>
+        <p>The essential bridge between data science techniques and the real-world business problems they solve.</p>
+      </div>
+    </div>
+    <div class="bcard reveal" style="--d:.3s; --bclr:#3b82f6">
+      <div class="bcard-img"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&q=80&auto=format&fit=crop" alt="Career advice self improvement books library"/></div>
+      <div class="bcard-body">
+        <h4>So Good They Can't Ignore You</h4>
+        <p class="bcard-author">Cal Newport</p>
+        <p>Why following your passion is bad advice and what to actually do to build a remarkable career you love.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=1800&q=80&auto=format&fit=crop" alt="Learning studying success professional growth"/><div class="cta-overlay"></div></div>
+  <div class="cta-inner">
+    <h2>Ready to Start <em>Learning?</em></h2>
+    <p>Take our AI assessment first to get a personalised learning path for your exact target career.</p>
+    <div class="cta-btns"><a href="assessment.html" class="btn-prime">Take AI Assessment <span class="btn-arr">→</span></a></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top"><div class="footer-brand"><a href="index.html" class="nav-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="#00e5c8" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#00e5c8"/></svg>CareerPath</a><p>Your partner in career transformation.</p></div><div class="footer-cols"><div class="fcol"><h4>Product</h4><a href="assessment.html">AI Assessment</a><a href="roadmap.html">Roadmap</a><a href="explore.html">Explore</a><a href="resources.html">Resources</a></div></div></div>
+  <div class="footer-bottom"><p>© 2025 CareerPath. All rights reserved.</p><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+</footer>
+
+<div class="chatbot-fab" id="chatFab" onclick="openChatbot()" title="Open AI Advisor"><div class="fab-pulse"></div><div class="fab-icon"><div class="fab-icon-inner">💬</div><div class="fab-close">✕</div></div><span class="fab-label">AI Advisor</span></div>
+<div class="chatbot-win" id="chatWin">
+  <div class="chat-head"><div class="chat-av">🤖<div class="chat-online"></div></div><div class="chat-info"><strong>CareerPath AI</strong><span>Career Advisor · Online</span></div><button class="chat-x" onclick="closeChatbot()">✕</button></div>
+  <div class="chat-msgs" id="chatMsgs"><div class="cmsg bot"><div class="cbubble">📚 Looking for learning resources? Ask me which courses or certifications are best for your goals!</div></div><div class="qreplies" id="qreplies"><button onclick="sendQ('Best courses for data science?')">Best DS courses?</button><button onclick="sendQ('Best skills for 2025?')">Skills for 2025?</button></div></div>
+  <div class="chat-input-row"><input id="chatIn" type="text" placeholder="Ask a career question…"/><button onclick="sendMsg()" class="chat-send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg></button></div>
+</div>
+
+<script src="app.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

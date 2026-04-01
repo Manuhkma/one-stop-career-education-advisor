@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Login — CareerPath</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="loader" class="loader"><div class="loader-box"><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><polygon points="32,4 60,18 60,46 32,60 4,46 4,18" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="200" class="hex-draw"/></svg><span class="loader-text">CareerPath</span><div class="loader-line"><div class="loader-fill"></div></div></div></div>
+<div id="cur" class="cur"></div><div id="cur2" class="cur2"></div>
+<nav id="nav" class="nav">
+  <a href="index.html" class="nav-brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="var(--accent)"/></svg>CareerPath</a>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:16px">
+    <button class="theme-toggle" id="themeToggle" title="Toggle Theme">🌙</button>
+  </div>
+</nav>
+<section class="login-wrap">
+  <div class="login-visual">
+    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&q=80&auto=format&fit=crop" alt="Career professionals collaborating"/>
+    <div class="login-visual-overlay"></div>
+    <div class="login-visual-content">
+      <h2>Your Career Journey<br><em>Starts Here</em></h2>
+      <p>Join thousands discovering their perfect career path with personalised AI-powered guidance.</p>
+      <div class="login-stats">
+        <div class="lstat"><span>50,000+</span><small>Career matches made</small></div>
+        <div class="lstat"><span>100+</span><small>Career paths mapped</small></div>
+        <div class="lstat"><span>Free</span><small>Always &amp; forever</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="login-panel">
+    <div class="login-box">
+      <div class="lform on" style="display:block;margin-bottom:20px">
+        <h3>Quick Access</h3>
+        <p class="lform-sub">Use these shared fields to log in directly or prefill the sign up form.</p>
+        <div class="lfield"><label>Email Address</label><input type="email" id="email" placeholder="Enter email"/></div>
+        <div class="lfield"><label>Password</label><input type="password" id="password" placeholder="Enter password"/></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn-prime" type="button" onclick="handleSignup()">Sign Up <span class="btn-arr">→</span></button>
+          <button class="btn-ghost" type="button" onclick="handleLogin()">Login</button>
+        </div>
+      </div>
+      <div class="login-tabs">
+        <button class="ltab on" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+        <button class="ltab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+      <div id="formLogin" class="lform on">
+        <h3>Welcome back!</h3>
+        <p class="lform-sub">Enter your details to continue your journey.</p>
+        <div class="lfield"><label>Email Address</label><input type="email" id="loginEmail" placeholder="you@example.com"/></div>
+        <div class="lfield"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"/></div>
+        <div class="lfield-row"><label class="lcheck"><input type="checkbox" id="rememberMe"/> Remember me</label><a href="#" class="lforgot">Forgot password?</a></div>
+        <div class="lerror" id="loginError"></div>
+        <button class="btn-prime login-btn" onclick="doLogin()">Sign In <span class="btn-arr">→</span></button>
+        <p class="lswitch">Don't have an account? <a href="#" onclick="switchTab('signup')">Sign Up free</a></p>
+      </div>
+      <div id="formSignup" class="lform">
+        <h3>Create your account</h3>
+        <p class="lform-sub">Get personalised career guidance in minutes.</p>
+        <p class="lform-sub" style="margin-top:-12px;margin-bottom:18px">If many people are signing up at once, Supabase email limits can temporarily block new signups until custom SMTP or email-confirmation settings are updated.</p>
+        <div class="lfield-row2">
+          <div class="lfield"><label>First Name</label><input type="text" id="firstName" placeholder="Priya"/></div>
+          <div class="lfield"><label>Last Name</label><input type="text" id="lastName" placeholder="Sharma"/></div>
+        </div>
+        <div class="lfield"><label>Email Address</label><input type="email" id="signupEmail" placeholder="you@example.com"/></div>
+        <div class="lfield"><label>Password</label><input type="password" id="signupPass" placeholder="Min. 6 characters"/></div>
+        <div class="lfield"><label>Current Status</label>
+          <select id="signupStatus"><option value="">Select your status...</option><option>Student</option><option>Fresh Graduate</option><option>Working Professional</option><option>Career Changer</option><option>Entrepreneur</option></select>
+        </div>
+        <div class="lerror" id="signupError"></div>
+        <button class="btn-prime login-btn" onclick="doSignup()">Create Account <span class="btn-arr">→</span></button>
+        <p class="lswitch">Already have an account? <a href="#" onclick="switchTab('login')">Sign In</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="app.js"></script>
+<script>
+function syncSharedAuthFields(targetEmailId,targetPassId){
+  const sharedEmail=document.getElementById('email')?.value.trim()||'';
+  const sharedPass=document.getElementById('password')?.value||'';
+  const emailField=document.getElementById(targetEmailId);
+  const passField=document.getElementById(targetPassId);
+  if(emailField&&sharedEmail)emailField.value=sharedEmail;
+  if(passField&&sharedPass)passField.value=sharedPass;
+}
+function switchTab(tab){document.querySelectorAll('.ltab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.lform').forEach(f=>f.classList.remove('on'));if(tab==='login'){document.getElementById('tabLogin').classList.add('on');document.getElementById('formLogin').classList.add('on');}else{document.getElementById('tabSignup').classList.add('on');document.getElementById('formSignup').classList.add('on');}}
+function setButtonState(buttonSelector,isBusy,label){
+  const button=document.querySelector(buttonSelector);
+  if(!button)return;
+  button.disabled=isBusy;
+  button.dataset.originalLabel=button.dataset.originalLabel||button.innerHTML;
+  button.innerHTML=isBusy?label:button.dataset.originalLabel;
+}
+async function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginError');
+  err.textContent='';
+  if(!email||!pass){err.textContent='Please fill in all fields.';return;}
+
+  setButtonState('#formLogin .login-btn',true,'Signing In...');
+  try{
+    const result=await window.careerPathAuth.login(email,pass);
+    if(result?.error){err.textContent=result.error.message||'Unable to sign in.';return;}
+
+    const authUser=result?.data?.user;
+    window.careerPathAuth.setCurrentUser({email},authUser||{email});
+    window.location.href='profile.html';
+  }finally{
+    setButtonState('#formLogin .login-btn',false,'Sign In');
+  }
+}
+async function doSignup(){
+  const fn=document.getElementById('firstName').value.trim();
+  const ln=document.getElementById('lastName').value.trim();
+  const email=document.getElementById('signupEmail').value.trim();
+  const pass=document.getElementById('signupPass').value;
+  const status=document.getElementById('signupStatus').value;
+  const err=document.getElementById('signupError');
+  err.textContent='';
+  if(!fn||!ln||!email||!pass){err.textContent='Please fill in all required fields.';return;}
+  if(pass.length<6){err.textContent='Password must be at least 6 characters.';return;}
+
+  setButtonState('#formSignup .login-btn',true,'Creating Account...');
+  try{
+    const result=await window.careerPathAuth.signUp(email,pass);
+    if(result?.error){err.textContent=result.error.message||'Unable to create account.';return;}
+
+    const name=(fn+' '+ln).trim();
+    const authUser=result?.data?.user;
+    const dbResult=await window.careerPathAuth.saveUser(name,email);
+    if(dbResult?.error){
+      console.warn('User created in auth, but profile row insert failed:',dbResult.error);
+    }
+
+    window.careerPathAuth.setCurrentUser({firstName:fn,lastName:ln,email,status},authUser||{email});
+    window.location.href='profile.html';
+  }finally{
+    setButtonState('#formSignup .login-btn',false,'Create Account');
+  }
+}
+function handleLogin(){syncSharedAuthFields('loginEmail','loginPass');switchTab('login');void doLogin();}
+function handleSignup(){syncSharedAuthFields('signupEmail','signupPass');switchTab('signup');document.getElementById('signupError').textContent='Complete the remaining details to create your account.';document.getElementById('firstName').focus();}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  const active=document.activeElement?.id;
+  if(active==='email'||active==='password'){handleLogin();return;}
+  if(document.getElementById('formLogin').classList.contains('on'))void doLogin();
+  else void doSignup();
+});
+</script>
+</body>
+</html>
